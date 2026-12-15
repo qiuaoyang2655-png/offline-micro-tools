@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InvoiceForge Lite — Free 100% Offline Invoice Generator</title>
+<style>
+  :root { --bg:#0f172a; --panel:#1e293b; --border:#334155; --text:#f1f5f9; --muted:#94a3b8; --accent:#2563eb; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+  .bar { background:#0b1120; border-bottom:1px solid var(--border); padding:12px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+  .bar a { color:#93c5fd; text-decoration:none; font-size:13px; }
+  .cta { background:linear-gradient(135deg,#2563eb,#10b981); color:#fff !important; padding:7px 14px; border-radius:7px; font-weight:600; }
+  .wrap { display:grid; grid-template-columns:380px 1fr; gap:20px; max-width:1280px; margin:20px auto; padding:0 16px; }
+  @media(max-width:960px){ .wrap{ grid-template-columns:1fr; } }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px; }
+  label { display:block; font-size:12px; color:#cbd5e1; margin:8px 0 4px; }
+  input, textarea, select { width:100%; background:#0f172a; color:#f1f5f9; border:1px solid var(--border); border-radius:6px; padding:7px 10px; font-size:13px; font-family:inherit; }
+  button { background:var(--accent); color:#fff; border:none; padding:8px 14px; border-radius:7px; font-size:13px; font-weight:600; cursor:pointer; }
+  .paper { background:#fff; color:#0f172a; border-radius:8px; padding:40px; min-height:760px; box-shadow:0 16px 40px rgba(0,0,0,.35); }
+  table { width:100%; border-collapse:collapse; margin:22px 0; }
+  th { background:#1d4ed8; color:#fff; text-align:left; padding:9px 10px; font-size:12px; }
+  td { padding:10px; border-bottom:1px solid #e2e8f0; font-size:13px; }
+  .num { text-align:right; }
+  .pro-banner { margin-top:16px; padding:12px; background:#0f172a; border:1px dashed #3b82f6; border-radius:8px; font-size:12.5px; color:#cbd5e1; line-height:1.5; }
+  @media print {
+    body { background:#fff; }
+    .bar, .editor-col { display:none !important; }
+    .wrap { display:block; margin:0; padding:0; max-width:100%; }
+    .paper { box-shadow:none; padding:16mm; border-radius:0; }
+    * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <strong>🧾 InvoiceForge Lite</strong>
+    <span style="font-size:12px;color:#94a3b8;">100% Offline · Zero Uploads · MIT Open Source</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+    <a href="/">← All Offline Tools</a>
+    <a href="https://github.com/qiuaoyang2655-png/offline-micro-tools" target="_blank">GitHub (MIT)</a>
+    <a class="cta" href="https://qiuaoyang.gumroad.com/l/invoiceforge-pro" target="_blank">Unlock Pro ($11 one-time) →</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="card editor-col">
+    <h3 style="font-size:15px;margin-bottom:8px;">Quick Offline Invoice</h3>
+    <label>Invoice #</label>
+    <input id="invNo" value="INV-2026-001" oninput="draw()">
+    <label>Currency</label>
+    <select id="cur" onchange="draw()">
+      <option value="$">USD ($)</option>
+      <option value="€">EUR (€)</option>
+      <option value="£">GBP (£)</option>
+      <option value="¥">JPY/CNY (¥)</option>
+    </select>
+    <label>From (Your Name / Business)</label>
+    <input id="from" value="Alex Mercer Studio" oninput="draw()">
+    <label>Bill To (Client)</label>
+    <input id="to" value="Northstar SaaS Inc." oninput="draw()">
+    <label>Service Description</label>
+    <input id="desc" value="Frontend Consulting & Performance Audit" oninput="draw()">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+      <div><label>Qty</label><input id="qty" type="number" value="5" oninput="draw()"></div>
+      <div><label>Rate</label><input id="rate" type="number" value="150" oninput="draw()"></div>
+      <div><label>Tax %</label><input id="tax" type="number" value="10" oninput="draw()"></div>
+    </div>
+    <label>Payment Note</label>
+    <textarea id="note" rows="2" oninput="draw()">PayPal / Wise: billing@yourstudio.com · Net 14</textarea>
+    <div style="margin-top:14px;display:flex;gap:8px;">
+      <button onclick="window.print()" style="flex:1;background:#059669;">🖨️ Print / Save PDF</button>
+    </div>
+    <div class="pro-banner">
+      <strong>Want more? Upgrade to InvoiceForge Pro ($11 one-time):</strong><br>
+      ✅ Unlimited line items & discounts<br>
+      ✅ Upload your own Logo + 4 designer themes + PAID/UNPAID stamps<br>
+      ✅ Saved Client Book + Local Invoice Ledger + CSV Bookkeeping Export + JSON Backup<br>
+      <a href="https://qiuaoyang.gumroad.com/l/invoiceforge-pro" target="_blank" style="color:#60a5fa;font-weight:600;display:inline-block;margin-top:6px;">Get InvoiceForge Pro ($11) →</a>
+    </div>
+  </div>
+
+  <div class="paper">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #e2e8f0;padding-bottom:18px;">
+      <div>
+        <div id="pFrom" style="font-size:20px;font-weight:800;"></div>
+        <div style="font-size:12px;color:#64748b;margin-top:4px;">Generated 100% locally via InvoiceForge Lite</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:26px;font-weight:800;color:#1d4ed8;">INVOICE</div>
+        <div id="pInvNo" style="font-size:13px;font-weight:600;margin-top:4px;"></div>
+      </div>
+    </div>
+    <div style="margin-top:22px;">
+      <div style="font-size:11px;text-transform:uppercase;color:#1d4ed8;font-weight:700;">Bill To</div>
+      <div id="pTo" style="font-size:16px;font-weight:700;margin-top:4px;"></div>
+    </div>
+    <table>
+      <thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>
+      <tbody><tr><td id="pDesc"></td><td id="pQty" class="num"></td><td id="pRate" class="num"></td><td id="pSub" class="num"></td></tr></tbody>
+    </table>
+    <div style="display:flex;justify-content:flex-end;">
+      <div style="width:240px;font-size:13.5px;">
+        <div style="display:flex;justify-content:space-between;padding:5px 0;"><span>Subtotal</span><strong id="pSub2"></strong></div>
+        <div style="display:flex;justify-content:space-between;padding:5px 0;"><span id="pTaxLbl">Tax</span><strong id="pTax"></strong></div>
+        <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:2px solid #1d4ed8;font-size:17px;color:#1d4ed8;"><strong>Total</strong><strong id="pTot"></strong></div>
+      </div>
+    </div>
+    <div id="pNote" style="margin-top:48px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:12.5px;color:#475569;"></div>
+  </div>
+</div>
+
+<script>
+function draw(){
+  const c = document.getElementById('cur').value;
+  const qty = parseFloat(document.getElementById('qty').value||0);
+  const rate = parseFloat(document.getElementById('rate').value||0);
+  const taxR = parseFloat(document.getElementById('tax').value||0);
+  const sub = qty * rate, tax = sub * (taxR/100), tot = sub + tax;
+  const f = n => c + n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  document.getElementById('pFrom').textContent = document.getElementById('from').value;
+  document.getElementById('pInvNo').textContent = document.getElementById('invNo').value;
+  document.getElementById('pTo').textContent = document.getElementById('to').value;
+  document.getElementById('pDesc').textContent = document.getElementById('desc').value;
+  document.getElementById('pQty').textContent = qty;
+  document.getElementById('pRate').textContent = f(rate);
+  document.getElementById('pSub').textContent = f(sub);
+  document.getElementById('pSub2').textContent = f(sub);
+  document.getElementById('pTaxLbl').textContent = `Tax (${taxR}%)`;
+  document.getElementById('pTax').textContent = f(tax);
+  document.getElementById('pTot').textContent = f(tot);
+  document.getElementById('pNote').textContent = document.getElementById('note').value;
+}
+draw();
+</script>
+</body>
+</html>
