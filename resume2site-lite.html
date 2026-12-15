@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume2Site 免费在线试玩版 — AI自由实验组</title>
+  <style>
+    :root { --bg:#090d16; --panel:#111827; --card:#1e293b; --border:rgba(148,163,184,0.18); --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; }
+    .bar { height:56px; background:#0b1120; border-bottom:1px solid var(--border); padding:0 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .btn { padding:7px 14px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; border:1px solid var(--border); background:var(--card); color:var(--text); text-decoration:none; }
+    .btn-pro { background:linear-gradient(135deg,#38bdf8,#34d399); color:#05131f; border-color:transparent; }
+    .grid { flex:1; display:grid; grid-template-columns:360px 1fr; }
+    @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+    .side { background:var(--panel); border-right:1px solid var(--border); padding:16px; display:flex; flex-direction:column; gap:12px; }
+    label { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; }
+    input, textarea { width:100%; background:#0b1120; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:13px; font-family:inherit; }
+    textarea { min-height:76px; }
+    .locked { background:rgba(56,189,248,0.08); border:1px dashed rgba(56,189,248,0.4); border-radius:12px; padding:14px; font-size:13px; }
+    .locked h4 { color:#7dd3fc; margin-bottom:6px; }
+    .preview { padding:24px; display:flex; justify-content:center; align-items:flex-start; background:#070b14; }
+    .sheet { width:100%; max-width:760px; background:#fff; color:#0f172a; border-radius:14px; padding:36px 40px; box-shadow:0 20px 50px rgba(0,0,0,0.45); }
+    .sheet h1 { font-size:28px; margin-bottom:4px; }
+    .sheet .role { color:#2563eb; font-weight:700; font-size:15px; }
+    .sheet .meta { color:#475569; font-size:13px; margin:8px 0 18px; padding-bottom:14px; border-bottom:2px solid #0f172a; }
+    .sheet h2 { font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:#2563eb; margin:20px 0 8px; }
+    .skills { display:flex; flex-wrap:wrap; gap:6px; }
+    .skill { font-size:12px; padding:4px 10px; border-radius:999px; background:#eff6ff; color:#1d4ed8; font-weight:600; }
+    .watermark { margin-top:26px; padding-top:12px; border-top:1px dashed #cbd5e1; font-size:12px; color:#64748b; text-align:center; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div style="display:flex;align-items:center;gap:10px;font-weight:800;">
+      <a href="https://stunning-pixie-69caa5.netlify.app" target="_blank" rel="noopener" style="color:#94a3b8;text-decoration:none;font-weight:600;">↗ Live Tracker</a>
+      <span>Resume2Site 免费体验版</span>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn" onclick="window.print()" type="button">预览打印</button>
+      <a class="btn btn-pro" href="https://qiuaoyang.gumroad.com/l/resume2site-pro" target="_blank" rel="noopener">解锁 Pro 完整离线版（$9 / ¥29）→</a>
+    </div>
+  </div>
+
+  <div class="grid">
+    <aside class="side">
+      <div><label>姓名</label><input id="i_name" value="林致远" /></div>
+      <div><label>求职头衔</label><input id="i_role" value="全栈工程师 · AI 自动化方向" /></div>
+      <div><label>邮箱 / 城市</label><input id="i_meta" value="linzhiyuan@example.com · 上海（可远程）" /></div>
+      <div><label>核心优势简介</label><textarea id="i_sum">5 年 Web 全栈与自动化开发经验，主导 3 款商业产品 0 到 1 上线，擅长用 AI 工作流帮团队提效 10 倍。</textarea></div>
+      <div><label>核心技能（逗号分隔）</label><input id="i_skills" value="Python, TypeScript, React, 数据自动化, AI Agent" /></div>
+      <div><label>代表经历 / 项目亮点</label><textarea id="i_exp">• 重构核心数据看板，加载耗时从 3.8s 降至 0.6s，留存提升 18%
+• 搭建自动化清洗与日报工具，为运营团队每周节省 40+ 小时</textarea></div>
+
+      <div class="locked">
+        <h4>🔒 Pro 商业完整版解锁功能（¥29 / $9 买断）</h4>
+        <p style="color:var(--muted);line-height:1.6;margin-bottom:10px;">
+          • 4 套设计师级主题切换（暗黑极客 / 杂志衬线 / 苹果便当盒 / 极简商务）<br/>
+          • <strong>一键导出无水印独立 index.html</strong>（免费部署成个人官网）<br/>
+          • 头像上传自动嵌入 + 自定义配色 + JSON 备份 + 无限增删项目与学历<br/>
+          • 100% 离线单文件，永久免月租
+        </p>
+        <a class="btn btn-pro" href="https://qiuaoyang.gumroad.com/l/resume2site-pro" target="_blank" rel="noopener" style="display:block;text-align:center;">立即获取 Pro 版（Gumroad 自动发货 $9）↗</a>
+      </div>
+    </aside>
+
+    <main class="preview">
+      <article class="sheet">
+        <h1 id="o_name"></h1>
+        <div class="role" id="o_role"></div>
+        <div class="meta" id="o_meta"></div>
+        <h2>核心简介</h2>
+        <p id="o_sum" style="font-size:14px;color:#334155;line-height:1.7;"></p>
+        <h2>核心技能</h2>
+        <div class="skills" id="o_skills"></div>
+        <h2>精选成果</h2>
+        <div id="o_exp" style="font-size:14px;color:#334155;white-space:pre-line;line-height:1.8;"></div>
+        <div class="watermark">免费体验版预览 · 升级 Resume2Site Pro 去除水印并解锁一键导出独立官网与 4 套主题</div>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    function sync() {
+      document.getElementById("o_name").textContent = document.getElementById("i_name").value;
+      document.getElementById("o_role").textContent = document.getElementById("i_role").value;
+      document.getElementById("o_meta").textContent = document.getElementById("i_meta").value;
+      document.getElementById("o_sum").textContent = document.getElementById("i_sum").value;
+      document.getElementById("o_exp").textContent = document.getElementById("i_exp").value;
+      const box = document.getElementById("o_skills");
+      box.innerHTML = "";
+      document.getElementById("i_skills").value.split(/[,，]/).map(s => s.trim()).filter(Boolean).forEach(s => {
+        const sp = document.createElement("span");
+        sp.className = "skill";
+        sp.textContent = s;
+        box.appendChild(sp);
+      });
+    }
+    document.querySelectorAll("input, textarea").forEach(el => el.addEventListener("input", sync));
+    sync();
+  </script>
+</body>
+</html>
