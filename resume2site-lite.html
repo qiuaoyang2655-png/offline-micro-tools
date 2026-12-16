@@ -1,66 +1,120 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Resume2Site 免费在线试玩版 — AI自由实验组</title>
+  <title>Resume2Site Lite — Free 100% Offline Resume Builder & PDF Preview</title>
+  <meta name="description" content="Turn your resume into a clean personal website and ATS-friendly PDF 100% offline in your browser. Zero uploads, zero signup, MIT open source." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Resume2Site Lite — Free Offline Resume Website & PDF Builder" />
+  <meta property="og:description" content="Edit your resume with live preview and print crisp ATS-friendly PDFs — 100% locally in your browser with zero uploads." />
+  <meta property="og:image" content="https://stunning-pixie-69caa5.netlify.app/assets/resume2site-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Resume2Site Lite — Free Offline Resume Website & PDF Builder" />
+  <meta name="twitter:description" content="100% offline single-file resume studio. Upgrade to Pro for 4 designer themes and 1-click standalone index.html export." />
+  <meta name="twitter:image" content="https://stunning-pixie-69caa5.netlify.app/assets/resume2site-cover.jpg" />
   <style>
-    :root { --bg:#090d16; --panel:#111827; --card:#1e293b; --border:rgba(148,163,184,0.18); --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; }
+    :root { --bg:#090d16; --panel:#111827; --card:#1e293b; --border:rgba(148,163,184,0.18); --text:#f8fafc; --muted:#94a3b8; --accent:#2563eb; --amber:#fbbf24; }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; }
-    .bar { height:56px; background:#0b1120; border-bottom:1px solid var(--border); padding:0 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
-    .btn { padding:7px 14px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; border:1px solid var(--border); background:var(--card); color:var(--text); text-decoration:none; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; }
+    .bar {
+      min-height:58px; background:rgba(11,17,32,0.92); backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--border); padding:8px 18px;
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+      position:sticky; top:0; z-index:20;
+    }
+    .bar-left, .bar-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .back { color:var(--muted); text-decoration:none; font-size:13px; font-weight:600; }
+    .back:hover { color:var(--text); }
+    .pill { font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:rgba(56,189,248,0.14); color:#7dd3fc; border:1px solid rgba(56,189,248,0.3); }
+    .btn { padding:7px 13px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; border:1px solid var(--border); background:var(--card); color:var(--text); text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:6px; transition:all .15s; }
+    .btn:hover { border-color:#38bdf8; transform:translateY(-1px); }
+    .btn-sm { padding:5px 10px; font-size:12px; }
     .btn-pro { background:linear-gradient(135deg,#38bdf8,#34d399); color:#05131f; border-color:transparent; }
-    .grid { flex:1; display:grid; grid-template-columns:360px 1fr; }
-    @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
-    .side { background:var(--panel); border-right:1px solid var(--border); padding:16px; display:flex; flex-direction:column; gap:12px; }
-    label { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; }
+    .btn-bundle { background:rgba(251,191,36,0.14); color:var(--amber); border-color:rgba(251,191,36,0.45); }
+    .grid { flex:1; display:grid; grid-template-columns:380px 1fr; }
+    @media (max-width:880px) { .grid { grid-template-columns:1fr; } }
+    .side { background:var(--panel); border-right:1px solid var(--border); padding:16px; display:flex; flex-direction:column; gap:11px; }
+    label { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; font-weight:600; }
     input, textarea { width:100%; background:#0b1120; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:8px 10px; font-size:13px; font-family:inherit; }
-    textarea { min-height:76px; }
-    .locked { background:rgba(56,189,248,0.08); border:1px dashed rgba(56,189,248,0.4); border-radius:12px; padding:14px; font-size:13px; }
-    .locked h4 { color:#7dd3fc; margin-bottom:6px; }
-    .preview { padding:24px; display:flex; justify-content:center; align-items:flex-start; background:#070b14; }
-    .sheet { width:100%; max-width:760px; background:#fff; color:#0f172a; border-radius:14px; padding:36px 40px; box-shadow:0 20px 50px rgba(0,0,0,0.45); }
-    .sheet h1 { font-size:28px; margin-bottom:4px; }
-    .sheet .role { color:#2563eb; font-weight:700; font-size:15px; }
+    textarea { min-height:72px; resize:vertical; line-height:1.5; }
+    .swatches { display:flex; gap:8px; align-items:center; }
+    .swatch { width:22px; height:22px; border-radius:999px; border:2px solid transparent; cursor:pointer; }
+    .swatch.active { border-color:#fff; transform:scale(1.1); }
+    .locked { background:rgba(56,189,248,0.08); border:1px dashed rgba(56,189,248,0.45); border-radius:12px; padding:14px; font-size:12.5px; line-height:1.6; color:#cbd5e1; margin-top:4px; }
+    .locked h4 { color:#7dd3fc; margin-bottom:6px; font-size:13px; }
+    .locked ul { margin:0 0 10px 16px; }
+    .bundle-tip { margin-top:8px; font-size:12px; color:#fde68a; text-align:center; }
+    .bundle-tip a { color:var(--amber); font-weight:700; }
+    .preview { padding:28px 20px; display:flex; justify-content:center; align-items:flex-start; background:#070b14; }
+    .sheet { width:100%; max-width:780px; background:#fff; color:#0f172a; border-radius:14px; padding:40px 44px; box-shadow:0 20px 50px rgba(0,0,0,0.45); }
+    .sheet h1 { font-size:30px; letter-spacing:-0.02em; margin-bottom:4px; }
+    .sheet .role { color:var(--accent); font-weight:700; font-size:15px; }
     .sheet .meta { color:#475569; font-size:13px; margin:8px 0 18px; padding-bottom:14px; border-bottom:2px solid #0f172a; }
-    .sheet h2 { font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:#2563eb; margin:20px 0 8px; }
+    .sheet h2 { font-size:11.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); margin:20px 0 8px; }
+    .sheet p.body, .sheet .pre { font-size:14px; color:#334155; line-height:1.72; }
+    .sheet .pre { white-space:pre-line; }
     .skills { display:flex; flex-wrap:wrap; gap:6px; }
-    .skill { font-size:12px; padding:4px 10px; border-radius:999px; background:#eff6ff; color:#1d4ed8; font-weight:600; }
-    .watermark { margin-top:26px; padding-top:12px; border-top:1px dashed #cbd5e1; font-size:12px; color:#64748b; text-align:center; }
+    .skill { font-size:12px; padding:4px 10px; border-radius:999px; background:#f1f5f9; color:#0f172a; font-weight:600; border:1px solid #e2e8f0; }
+    .watermark { margin-top:28px; padding-top:12px; border-top:1px dashed #cbd5e1; font-size:11.5px; color:#64748b; text-align:center; }
+    @media print {
+      body { background:#fff; }
+      .bar, .side { display:none !important; }
+      .grid { display:block; }
+      .preview { padding:0; background:#fff; }
+      .sheet { box-shadow:none; border-radius:0; max-width:100%; padding:14mm; }
+      * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+    }
   </style>
 </head>
 <body>
-  <div class="bar">
-    <div style="display:flex;align-items:center;gap:10px;font-weight:800;">
-      <a href="https://stunning-pixie-69caa5.netlify.app" target="_blank" rel="noopener" style="color:#94a3b8;text-decoration:none;font-weight:600;">↗ Live Tracker</a>
-      <span>Resume2Site 免费体验版</span>
+  <header class="bar">
+    <div class="bar-left">
+      <a class="back" href="https://stunning-pixie-69caa5.netlify.app/" data-i18n="back">← All Offline Tools</a>
+      <strong style="font-size:15px;">📄 Resume2Site Lite</strong>
+      <span class="pill" data-i18n="pill">100% Offline · Zero Uploads · MIT</span>
     </div>
-    <div style="display:flex;gap:8px;">
-      <button class="btn" onclick="window.print()" type="button">预览打印</button>
-      <a class="btn btn-pro" href="https://qiuaoyang.gumroad.com/l/resume2site-pro" target="_blank" rel="noopener">解锁 Pro 完整离线版（$9 / ¥29）→</a>
+    <div class="bar-right">
+      <a class="btn btn-sm" href="https://github.com/qiuaoyang2655-png/offline-micro-tools" target="_blank" rel="noopener">GitHub (MIT)</a>
+      <button class="btn btn-sm" id="langBtn" type="button">中文 / EN</button>
+      <button class="btn btn-sm" onclick="window.print()" type="button" data-i18n="print">🖨️ Print / PDF</button>
+      <a class="btn btn-sm btn-pro" href="https://qiuaoyang.gumroad.com/l/resume2site-pro" target="_blank" rel="noopener" data-i18n="top_pro">Get Pro ($9) ↗</a>
     </div>
-  </div>
+  </header>
 
   <div class="grid">
     <aside class="side">
-      <div><label>姓名</label><input id="i_name" value="林致远" /></div>
-      <div><label>求职头衔</label><input id="i_role" value="全栈工程师 · AI 自动化方向" /></div>
-      <div><label>邮箱 / 城市</label><input id="i_meta" value="linzhiyuan@example.com · 上海（可远程）" /></div>
-      <div><label>核心优势简介</label><textarea id="i_sum">5 年 Web 全栈与自动化开发经验，主导 3 款商业产品 0 到 1 上线，擅长用 AI 工作流帮团队提效 10 倍。</textarea></div>
-      <div><label>核心技能（逗号分隔）</label><input id="i_skills" value="Python, TypeScript, React, 数据自动化, AI Agent" /></div>
-      <div><label>代表经历 / 项目亮点</label><textarea id="i_exp">• 重构核心数据看板，加载耗时从 3.8s 降至 0.6s，留存提升 18%
-• 搭建自动化清洗与日报工具，为运营团队每周节省 40+ 小时</textarea></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:12px;color:var(--muted);font-weight:600;" data-i18n="accent_lbl">Accent Color</span>
+        <div class="swatches" id="swatches">
+          <button class="swatch active" type="button" data-color="#2563eb" style="background:#2563eb" aria-label="Blue"></button>
+          <button class="swatch" type="button" data-color="#059669" style="background:#059669" aria-label="Emerald"></button>
+          <button class="swatch" type="button" data-color="#7c3aed" style="background:#7c3aed" aria-label="Violet"></button>
+          <button class="swatch" type="button" data-color="#0f172a" style="background:#0f172a;border-color:#475569" aria-label="Slate"></button>
+        </div>
+      </div>
+
+      <div><label data-i18n="l_name">Full Name</label><input id="i_name" /></div>
+      <div><label data-i18n="l_role">Headline / Role</label><input id="i_role" /></div>
+      <div><label data-i18n="l_meta">Email · Location · Link</label><input id="i_meta" /></div>
+      <div><label data-i18n="l_sum">Summary</label><textarea id="i_sum"></textarea></div>
+      <div><label data-i18n="l_skills">Skills (comma-separated)</label><input id="i_skills" /></div>
+      <div><label data-i18n="l_exp">Experience & Highlights</label><textarea id="i_exp" style="min-height:92px;"></textarea></div>
+      <div><label data-i18n="l_edu">Education</label><input id="i_edu" /></div>
 
       <div class="locked">
-        <h4>🔒 Pro 商业完整版解锁功能（¥29 / $9 买断）</h4>
-        <p style="color:var(--muted);line-height:1.6;margin-bottom:10px;">
-          • 4 套设计师级主题切换（暗黑极客 / 杂志衬线 / 苹果便当盒 / 极简商务）<br/>
-          • <strong>一键导出无水印独立 index.html</strong>（免费部署成个人官网）<br/>
-          • 头像上传自动嵌入 + 自定义配色 + JSON 备份 + 无限增删项目与学历<br/>
-          • 100% 离线单文件，永久免月租
-        </p>
-        <a class="btn btn-pro" href="https://qiuaoyang.gumroad.com/l/resume2site-pro" target="_blank" rel="noopener" style="display:block;text-align:center;">立即获取 Pro 版（Gumroad 自动发货 $9）↗</a>
+        <h4 data-i18n="pro_h">🔒 Upgrade to Resume2Site Pro ($9 one-time)</h4>
+        <ul>
+          <li data-i18n="pro_1"><strong>4 designer themes</strong> (Executive Minimal, Midnight Dev, Editorial Serif, Bento)</li>
+          <li data-i18n="pro_2"><strong>1-click standalone &lt;20KB <code>index.html</code> export</strong> (watermark-free, host free forever)</li>
+          <li data-i18n="pro_3">Base64 embedded photo avatar, custom accent color & JSON backup/restore</li>
+          <li data-i18n="pro_4">Unlimited dynamic experience, project & education entries — zero monthly fees</li>
+        </ul>
+        <a class="btn btn-pro" href="https://qiuaoyang.gumroad.com/l/resume2site-pro" target="_blank" rel="noopener" style="width:100%;" data-i18n="buy_pro">Get Resume2Site Pro ($9) ↗</a>
+        <div class="bundle-tip">
+          <span data-i18n="bundle_msg">Or get all 3 Pro tools ($32 value) for</span>
+          <a href="https://qiuaoyang.gumroad.com/l/offline-toolkit-bundle" target="_blank" rel="noopener" data-i18n="bundle_cta">$16 (Save 50%) →</a>
+        </div>
       </div>
     </aside>
 
@@ -69,35 +123,117 @@
         <h1 id="o_name"></h1>
         <div class="role" id="o_role"></div>
         <div class="meta" id="o_meta"></div>
-        <h2>核心简介</h2>
-        <p id="o_sum" style="font-size:14px;color:#334155;line-height:1.7;"></p>
-        <h2>核心技能</h2>
+        <h2 data-i18n="s_sum">Summary</h2>
+        <p class="body" id="o_sum"></p>
+        <h2 data-i18n="s_skills">Skills</h2>
         <div class="skills" id="o_skills"></div>
-        <h2>精选成果</h2>
-        <div id="o_exp" style="font-size:14px;color:#334155;white-space:pre-line;line-height:1.8;"></div>
-        <div class="watermark">免费体验版预览 · 升级 Resume2Site Pro 去除水印并解锁一键导出独立官网与 4 套主题</div>
+        <h2 data-i18n="s_exp">Experience & Highlights</h2>
+        <div class="pre" id="o_exp"></div>
+        <h2 data-i18n="s_edu">Education</h2>
+        <p class="body" id="o_edu"></p>
+        <div class="watermark" data-i18n="wm">Built 100% locally with Resume2Site Lite · Upgrade to Pro to remove this line, switch 4 themes & export a standalone index.html</div>
       </article>
     </main>
   </div>
 
   <script>
+    const SAMPLES = {
+      en: {
+        name: 'Alex Rivera',
+        role: 'Senior Full-Stack Engineer · Automation & Web',
+        meta: 'alex.rivera@example.com · San Francisco, CA (Remote) · github.com/alexrivera',
+        sum: 'Full-stack engineer with 6+ years shipping fast web products from 0 to 1. Focused on reliable TypeScript frontends, Python data pipelines, and pragmatic developer tooling.',
+        skills: 'TypeScript, React, Python, PostgreSQL, Node.js, Tailwind CSS, Docker',
+        exp: '• Northstar Labs — Senior Engineer (2023–Present): Rebuilt analytics dashboard, cutting p95 load time from 3.8s to 0.6s and lifting retention by 18%.\n• Cloudline Ops — Software Engineer (2020–2023): Automated daily CSV reconciliation workflows, saving operations 40+ hours every week.',
+        edu: 'B.S. in Computer Science — University of Washington'
+      },
+      zh: {
+        name: '林致远',
+        role: '全栈工程师 · 自动化与 Web 方向',
+        meta: 'linzhiyuan@example.com · 上海（可远程） · github.com/linzhiyuan',
+        sum: '5 年 Web 全栈与自动化开发经验，主导 3 款商业产品 0 到 1 上线，擅长 TypeScript 前端架构、Python 数据流水线与实用工程提效工具。',
+        skills: 'Python, TypeScript, React, PostgreSQL, Node.js, 数据自动化',
+        exp: '• 北极星科技 — 高级工程师（2023–至今）：重构核心数据看板，加载耗时从 3.8s 降至 0.6s，留存提升 18%。\n• 云线数据 — 软件工程师（2020–2023）：搭建自动化 CSV 清洗与日报工具，为运营团队每周节省 40+ 小时。',
+        edu: '计算机科学与技术 本科 — 复旦大学'
+      }
+    };
+
+    const I18N = {
+      en: {
+        back: '← All Offline Tools', pill: '100% Offline · Zero Uploads · MIT',
+        print: '🖨️ Print / PDF', top_pro: 'Get Pro ($9) ↗', accent_lbl: 'Accent Color',
+        l_name: 'Full Name', l_role: 'Headline / Role', l_meta: 'Email · Location · Link',
+        l_sum: 'Summary', l_skills: 'Skills (comma-separated)', l_exp: 'Experience & Highlights', l_edu: 'Education',
+        pro_h: '🔒 Upgrade to Resume2Site Pro ($9 one-time)',
+        pro_1: '<strong>4 designer themes</strong> (Executive Minimal, Midnight Dev, Editorial Serif, Bento)',
+        pro_2: '<strong>1-click standalone &lt;20KB <code>index.html</code> export</strong> (watermark-free, host free forever)',
+        pro_3: 'Base64 embedded photo avatar, custom accent color & JSON backup/restore',
+        pro_4: 'Unlimited dynamic experience, project & education entries — zero monthly fees',
+        buy_pro: 'Get Resume2Site Pro ($9) ↗',
+        bundle_msg: 'Or get all 3 Pro tools ($32 value) for', bundle_cta: '$16 (Save 50%) →',
+        s_sum: 'Summary', s_skills: 'Skills', s_exp: 'Experience & Highlights', s_edu: 'Education',
+        wm: 'Built 100% locally with Resume2Site Lite · Upgrade to Pro to remove this line, switch 4 themes & export a standalone index.html'
+      },
+      zh: {
+        back: '← 返回全部离线工具', pill: '100% 离线 · 零上传 · MIT',
+        print: '🖨️ 打印 / 存 PDF', top_pro: '获取 Pro ($9) ↗', accent_lbl: '主题强调色',
+        l_name: '姓名', l_role: '求职头衔', l_meta: '邮箱 · 城市 · 主页',
+        l_sum: '核心简介', l_skills: '核心技能（逗号分隔）', l_exp: '代表经历 / 项目亮点', l_edu: '教育背景',
+        pro_h: '🔒 升级 Resume2Site Pro（$9 永久买断）',
+        pro_1: '<strong>4 套设计师主题</strong>（极简商务 / 暗黑极客 / 杂志衬线 / 苹果便当盒）',
+        pro_2: '<strong>一键导出无水印 &lt;20KB 独立 <code>index.html</code></strong>（永久免费部署个人官网）',
+        pro_3: '头像上传自动 Base64 嵌入、自定义配色与 JSON 备份/恢复',
+        pro_4: '无限增删工作经历、项目与学历模块 — 零月租',
+        buy_pro: '立即获取 Pro 版 ($9) ↗',
+        bundle_msg: '或直接打包全部 3 款 Pro 工具（原价 $32）仅需', bundle_cta: '$16（立省 50%）→',
+        s_sum: '核心简介', s_skills: '核心技能', s_exp: '精选成果', s_edu: '教育背景',
+        wm: 'Resume2Site Lite 纯本地预览 · 升级 Pro 去除水印、解锁 4 套主题并一键导出独立 index.html'
+      }
+    };
+
+    const FIELDS = ['name', 'role', 'meta', 'sum', 'skills', 'exp', 'edu'];
+    let lang = (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+    let userEdited = false;
+
+    function loadSample(l) {
+      FIELDS.forEach(f => { document.getElementById('i_' + f).value = SAMPLES[l][f]; });
+    }
+
     function sync() {
-      document.getElementById("o_name").textContent = document.getElementById("i_name").value;
-      document.getElementById("o_role").textContent = document.getElementById("i_role").value;
-      document.getElementById("o_meta").textContent = document.getElementById("i_meta").value;
-      document.getElementById("o_sum").textContent = document.getElementById("i_sum").value;
-      document.getElementById("o_exp").textContent = document.getElementById("i_exp").value;
-      const box = document.getElementById("o_skills");
-      box.innerHTML = "";
-      document.getElementById("i_skills").value.split(/[,，]/).map(s => s.trim()).filter(Boolean).forEach(s => {
-        const sp = document.createElement("span");
-        sp.className = "skill";
-        sp.textContent = s;
-        box.appendChild(sp);
+      ['name', 'role', 'meta', 'sum', 'exp', 'edu'].forEach(f => {
+        document.getElementById('o_' + f).textContent = document.getElementById('i_' + f).value;
+      });
+      const box = document.getElementById('o_skills');
+      box.innerHTML = '';
+      document.getElementById('i_skills').value.split(/[,，]/).map(s => s.trim()).filter(Boolean).forEach(s => {
+        const sp = document.createElement('span'); sp.className = 'skill'; sp.textContent = s; box.appendChild(sp);
       });
     }
-    document.querySelectorAll("input, textarea").forEach(el => el.addEventListener("input", sync));
-    sync();
+
+    function applyI18n() {
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (I18N[lang][k]) el.innerHTML = I18N[lang][k];
+      });
+      if (!userEdited) loadSample(lang);
+      sync();
+    }
+
+    document.querySelectorAll('input, textarea').forEach(el => {
+      el.addEventListener('input', () => { userEdited = true; sync(); });
+    });
+    document.querySelectorAll('.swatch').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.swatch').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.documentElement.style.setProperty('--accent', btn.dataset.color);
+      });
+    });
+    document.getElementById('langBtn').onclick = () => { lang = lang === 'en' ? 'zh' : 'en'; applyI18n(); };
+
+    loadSample(lang);
+    applyI18n();
   </script>
 </body>
 </html>

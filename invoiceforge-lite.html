@@ -1,139 +1,246 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>InvoiceForge Lite — Free 100% Offline Invoice Generator</title>
-<style>
-  :root { --bg:#0f172a; --panel:#1e293b; --border:#334155; --text:#f1f5f9; --muted:#94a3b8; --accent:#2563eb; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
-  .bar { background:#0b1120; border-bottom:1px solid var(--border); padding:12px 20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
-  .bar a { color:#93c5fd; text-decoration:none; font-size:13px; }
-  .cta { background:linear-gradient(135deg,#2563eb,#10b981); color:#fff !important; padding:7px 14px; border-radius:7px; font-weight:600; }
-  .wrap { display:grid; grid-template-columns:380px 1fr; gap:20px; max-width:1280px; margin:20px auto; padding:0 16px; }
-  @media(max-width:960px){ .wrap{ grid-template-columns:1fr; } }
-  .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px; }
-  label { display:block; font-size:12px; color:#cbd5e1; margin:8px 0 4px; }
-  input, textarea, select { width:100%; background:#0f172a; color:#f1f5f9; border:1px solid var(--border); border-radius:6px; padding:7px 10px; font-size:13px; font-family:inherit; }
-  button { background:var(--accent); color:#fff; border:none; padding:8px 14px; border-radius:7px; font-size:13px; font-weight:600; cursor:pointer; }
-  .paper { background:#fff; color:#0f172a; border-radius:8px; padding:40px; min-height:760px; box-shadow:0 16px 40px rgba(0,0,0,.35); }
-  table { width:100%; border-collapse:collapse; margin:22px 0; }
-  th { background:#1d4ed8; color:#fff; text-align:left; padding:9px 10px; font-size:12px; }
-  td { padding:10px; border-bottom:1px solid #e2e8f0; font-size:13px; }
-  .num { text-align:right; }
-  .pro-banner { margin-top:16px; padding:12px; background:#0f172a; border:1px dashed #3b82f6; border-radius:8px; font-size:12.5px; color:#cbd5e1; line-height:1.5; }
-  @media print {
-    body { background:#fff; }
-    .bar, .editor-col { display:none !important; }
-    .wrap { display:block; margin:0; padding:0; max-width:100%; }
-    .paper { box-shadow:none; padding:16mm; border-radius:0; }
-    * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InvoiceForge Lite — Free 100% Offline Invoice Generator & PDF Tool</title>
+  <meta name="description" content="Create clean, print-ready PDF invoices 100% offline in your browser. Zero uploads, zero signup, zero monthly fees, MIT open source." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="InvoiceForge Lite — Free 100% Offline Invoice & PDF Generator" />
+  <meta property="og:description" content="Multi-currency, auto tax calculation, instant print-to-PDF — 100% locally in your browser with zero tracking." />
+  <meta property="og:image" content="https://stunning-pixie-69caa5.netlify.app/assets/invoiceforge-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="InvoiceForge Lite — Free 100% Offline Invoice Generator" />
+  <meta name="twitter:description" content="100% offline freelance invoice tool. Upgrade to Pro for unlimited items, logo upload, 4 themes, client book & CSV ledger." />
+  <meta name="twitter:image" content="https://stunning-pixie-69caa5.netlify.app/assets/invoiceforge-cover.jpg" />
+  <style>
+    :root { --bg:#070b14; --panel:#0f1626; --card:#162036; --border:rgba(148,163,184,0.18); --text:#f1f5f9; --muted:#94a3b8; --accent:#2563eb; --amber:#fbbf24; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+    .bar {
+      min-height:58px; background:rgba(11,17,32,0.92); backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--border); padding:8px 18px;
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+      position:sticky; top:0; z-index:20;
+    }
+    .bar-left, .bar-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .back { color:var(--muted); text-decoration:none; font-size:13px; font-weight:600; }
+    .back:hover { color:var(--text); }
+    .pill { font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; background:rgba(16,185,129,0.14); color:#6ee7b7; border:1px solid rgba(16,185,129,0.3); }
+    .btn { padding:6px 12px; border-radius:8px; font-size:12.5px; font-weight:700; cursor:pointer; border:1px solid var(--border); background:var(--card); color:var(--text); text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:6px; transition:all .15s; }
+    .btn:hover { border-color:#60a5fa; transform:translateY(-1px); }
+    .cta { background:linear-gradient(135deg,#2563eb,#10b981); color:#fff; border-color:transparent; }
+    .btn-bundle { background:rgba(251,191,36,0.14); color:var(--amber); border-color:rgba(251,191,36,0.45); }
+    .wrap { display:grid; grid-template-columns:380px 1fr; gap:20px; max-width:1280px; margin:20px auto; padding:0 16px 32px; }
+    @media(max-width:960px){ .wrap{ grid-template-columns:1fr; } }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    label { display:block; font-size:12px; color:#cbd5e1; margin:8px 0 4px; font-weight:600; }
+    input, textarea, select { width:100%; background:#090e1a; color:#f1f5f9; border:1px solid var(--border); border-radius:7px; padding:7px 10px; font-size:13px; font-family:inherit; }
+    .paper { background:#fff; color:#0f172a; border-radius:10px; padding:42px; min-height:760px; box-shadow:0 16px 40px rgba(0,0,0,.35); }
+    table { width:100%; border-collapse:collapse; margin:24px 0; }
+    th { background:#1d4ed8; color:#fff; text-align:left; padding:9px 10px; font-size:12px; }
+    td { padding:10px; border-bottom:1px solid #e2e8f0; font-size:13px; }
+    .num { text-align:right; }
+    .pro-banner { margin-top:14px; padding:13px; background:#090e1a; border:1px dashed #3b82f6; border-radius:10px; font-size:12.5px; color:#cbd5e1; line-height:1.6; }
+    .pro-banner ul { margin:6px 0 10px 16px; }
+    .bundle-tip { margin-top:8px; font-size:12px; color:#fde68a; text-align:center; }
+    .bundle-tip a { color:var(--amber); font-weight:700; }
+    @media print {
+      body { background:#fff; }
+      .bar, .editor-col { display:none !important; }
+      .wrap { display:block; margin:0; padding:0; max-width:100%; }
+      .paper { box-shadow:none; padding:16mm; border-radius:0; }
+      * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+    }
+  </style>
 </head>
 <body>
-<div class="bar">
-  <div style="display:flex;align-items:center;gap:12px;">
-    <strong>🧾 InvoiceForge Lite</strong>
-    <span style="font-size:12px;color:#94a3b8;">100% Offline · Zero Uploads · MIT Open Source</span>
-  </div>
-  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-    <a href="/">← All Offline Tools</a>
-    <a href="https://github.com/qiuaoyang2655-png/offline-micro-tools" target="_blank">GitHub (MIT)</a>
-    <a class="cta" href="https://qiuaoyang.gumroad.com/l/invoiceforge-pro" target="_blank">Unlock Pro ($11 one-time) →</a>
-  </div>
-</div>
+  <header class="bar">
+    <div class="bar-left">
+      <a class="back" href="https://stunning-pixie-69caa5.netlify.app/" data-i18n="back">← All Offline Tools</a>
+      <strong style="font-size:15px;">🧾 InvoiceForge Lite</strong>
+      <span class="pill" data-i18n="pill">100% Offline · Zero Uploads · MIT</span>
+    </div>
+    <div class="bar-right">
+      <a class="btn" href="https://github.com/qiuaoyang2655-png/offline-micro-tools" target="_blank" rel="noopener">GitHub (MIT)</a>
+      <button class="btn" id="langBtn" type="button">中文 / EN</button>
+      <a class="btn btn-bundle" href="https://qiuaoyang.gumroad.com/l/offline-toolkit-bundle" target="_blank" rel="noopener" data-i18n="top_bundle">3-in-1 ($16 · Save 50%)</a>
+      <a class="btn cta" href="https://qiuaoyang.gumroad.com/l/invoiceforge-pro" target="_blank" rel="noopener" data-i18n="top_pro">Unlock Pro ($11) →</a>
+    </div>
+  </header>
 
-<div class="wrap">
-  <div class="card editor-col">
-    <h3 style="font-size:15px;margin-bottom:8px;">Quick Offline Invoice</h3>
-    <label>Invoice #</label>
-    <input id="invNo" value="INV-2026-001" oninput="draw()">
-    <label>Currency</label>
-    <select id="cur" onchange="draw()">
-      <option value="$">USD ($)</option>
-      <option value="€">EUR (€)</option>
-      <option value="£">GBP (£)</option>
-      <option value="¥">JPY/CNY (¥)</option>
-    </select>
-    <label>From (Your Name / Business)</label>
-    <input id="from" value="Alex Mercer Studio" oninput="draw()">
-    <label>Bill To (Client)</label>
-    <input id="to" value="Northstar SaaS Inc." oninput="draw()">
-    <label>Service Description</label>
-    <input id="desc" value="Frontend Consulting & Performance Audit" oninput="draw()">
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
-      <div><label>Qty</label><input id="qty" type="number" value="5" oninput="draw()"></div>
-      <div><label>Rate</label><input id="rate" type="number" value="150" oninput="draw()"></div>
-      <div><label>Tax %</label><input id="tax" type="number" value="10" oninput="draw()"></div>
-    </div>
-    <label>Payment Note</label>
-    <textarea id="note" rows="2" oninput="draw()">PayPal / Wise: billing@yourstudio.com · Net 14</textarea>
-    <div style="margin-top:14px;display:flex;gap:8px;">
-      <button onclick="window.print()" style="flex:1;background:#059669;">🖨️ Print / Save PDF</button>
-    </div>
-    <div class="pro-banner">
-      <strong>Want more? Upgrade to InvoiceForge Pro ($11 one-time):</strong><br>
-      ✅ Unlimited line items & discounts<br>
-      ✅ Upload your own Logo + 4 designer themes + PAID/UNPAID stamps<br>
-      ✅ Saved Client Book + Local Invoice Ledger + CSV Bookkeeping Export + JSON Backup<br>
-      <a href="https://qiuaoyang.gumroad.com/l/invoiceforge-pro" target="_blank" style="color:#60a5fa;font-weight:600;display:inline-block;margin-top:6px;">Get InvoiceForge Pro ($11) →</a>
-    </div>
-  </div>
-
-  <div class="paper">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #e2e8f0;padding-bottom:18px;">
-      <div>
-        <div id="pFrom" style="font-size:20px;font-weight:800;"></div>
-        <div style="font-size:12px;color:#64748b;margin-top:4px;">Generated 100% locally via InvoiceForge Lite</div>
+  <div class="wrap">
+    <div class="card editor-col">
+      <h3 style="font-size:15px;margin-bottom:6px;" data-i18n="h_ed">Quick Offline Invoice</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div><label data-i18n="l_no">Invoice #</label><input id="invNo" value="INV-2026-001" oninput="draw()" /></div>
+        <div>
+          <label data-i18n="l_cur">Currency</label>
+          <select id="cur" onchange="draw()">
+            <option value="$">USD ($)</option>
+            <option value="€">EUR (€)</option>
+            <option value="£">GBP (£)</option>
+            <option value="¥">JPY/CNY (¥)</option>
+          </select>
+        </div>
       </div>
-      <div style="text-align:right;">
-        <div style="font-size:26px;font-weight:800;color:#1d4ed8;">INVOICE</div>
-        <div id="pInvNo" style="font-size:13px;font-weight:600;margin-top:4px;"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div><label data-i18n="l_date">Issue Date</label><input id="issueDate" type="date" onchange="draw()" /></div>
+        <div><label data-i18n="l_due">Due Date</label><input id="dueDate" type="date" onchange="draw()" /></div>
       </div>
-    </div>
-    <div style="margin-top:22px;">
-      <div style="font-size:11px;text-transform:uppercase;color:#1d4ed8;font-weight:700;">Bill To</div>
-      <div id="pTo" style="font-size:16px;font-weight:700;margin-top:4px;"></div>
-    </div>
-    <table>
-      <thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>
-      <tbody><tr><td id="pDesc"></td><td id="pQty" class="num"></td><td id="pRate" class="num"></td><td id="pSub" class="num"></td></tr></tbody>
-    </table>
-    <div style="display:flex;justify-content:flex-end;">
-      <div style="width:240px;font-size:13.5px;">
-        <div style="display:flex;justify-content:space-between;padding:5px 0;"><span>Subtotal</span><strong id="pSub2"></strong></div>
-        <div style="display:flex;justify-content:space-between;padding:5px 0;"><span id="pTaxLbl">Tax</span><strong id="pTax"></strong></div>
-        <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:2px solid #1d4ed8;font-size:17px;color:#1d4ed8;"><strong>Total</strong><strong id="pTot"></strong></div>
+      <label data-i18n="l_from">From (Your Name / Business)</label>
+      <input id="from" value="Alex Mercer Studio" oninput="draw()" />
+      <label data-i18n="l_to">Bill To (Client)</label>
+      <input id="to" value="Northstar SaaS Inc." oninput="draw()" />
+      <label data-i18n="l_desc">Service Description</label>
+      <input id="desc" value="Frontend Consulting & Performance Audit" oninput="draw()" />
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+        <div><label data-i18n="l_qty">Qty</label><input id="qty" type="number" value="5" oninput="draw()" /></div>
+        <div><label data-i18n="l_rate">Rate</label><input id="rate" type="number" value="150" oninput="draw()" /></div>
+        <div><label data-i18n="l_tax">Tax %</label><input id="tax" type="number" value="10" oninput="draw()" /></div>
+      </div>
+      <label data-i18n="l_note">Payment Note</label>
+      <textarea id="note" rows="2" oninput="draw()">PayPal / Wise: billing@yourstudio.com · Net 14</textarea>
+      <div style="margin-top:14px;display:flex;gap:8px;">
+        <button class="btn" onclick="window.print()" type="button" style="flex:1;background:#059669;border-color:transparent;padding:9px;" data-i18n="print">🖨️ Print / Save PDF</button>
+      </div>
+      <div class="pro-banner">
+        <strong style="color:#93c5fd;" data-i18n="pro_h">🔒 Upgrade to InvoiceForge Pro ($11 one-time):</strong>
+        <ul>
+          <li data-i18n="pro_1">Unlimited line items, discounts & 7 currencies</li>
+          <li data-i18n="pro_2">Invoice / Quote / Receipt modes + custom Logo + 4 print themes + PAID/UNPAID stamps</li>
+          <li data-i18n="pro_3">Saved Client Book + Local Invoice Ledger + CSV Bookkeeping Export + JSON Backup</li>
+        </ul>
+        <a class="btn cta" href="https://qiuaoyang.gumroad.com/l/invoiceforge-pro" target="_blank" rel="noopener" style="width:100%;" data-i18n="buy_pro">Get InvoiceForge Pro ($11) →</a>
+        <div class="bundle-tip">
+          <span data-i18n="bundle_msg">Or grab all 3 Pro tools ($32 value) for</span>
+          <a href="https://qiuaoyang.gumroad.com/l/offline-toolkit-bundle" target="_blank" rel="noopener" data-i18n="bundle_cta">$16 (Save 50%) →</a>
+        </div>
       </div>
     </div>
-    <div id="pNote" style="margin-top:48px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:12.5px;color:#475569;"></div>
-  </div>
-</div>
 
-<script>
-function draw(){
-  const c = document.getElementById('cur').value;
-  const qty = parseFloat(document.getElementById('qty').value||0);
-  const rate = parseFloat(document.getElementById('rate').value||0);
-  const taxR = parseFloat(document.getElementById('tax').value||0);
-  const sub = qty * rate, tax = sub * (taxR/100), tot = sub + tax;
-  const f = n => c + n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-  document.getElementById('pFrom').textContent = document.getElementById('from').value;
-  document.getElementById('pInvNo').textContent = document.getElementById('invNo').value;
-  document.getElementById('pTo').textContent = document.getElementById('to').value;
-  document.getElementById('pDesc').textContent = document.getElementById('desc').value;
-  document.getElementById('pQty').textContent = qty;
-  document.getElementById('pRate').textContent = f(rate);
-  document.getElementById('pSub').textContent = f(sub);
-  document.getElementById('pSub2').textContent = f(sub);
-  document.getElementById('pTaxLbl').textContent = `Tax (${taxR}%)`;
-  document.getElementById('pTax').textContent = f(tax);
-  document.getElementById('pTot').textContent = f(tot);
-  document.getElementById('pNote').textContent = document.getElementById('note').value;
-}
-draw();
-</script>
+    <div class="paper">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #e2e8f0;padding-bottom:18px;gap:12px;">
+        <div>
+          <div id="pFrom" style="font-size:21px;font-weight:800;"></div>
+          <div style="font-size:12px;color:#64748b;margin-top:4px;" data-i18n="p_sub">Generated 100% locally via InvoiceForge Lite</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:26px;font-weight:800;color:#1d4ed8;" data-i18n="p_title">INVOICE</div>
+          <div id="pInvNo" style="font-size:13px;font-weight:600;margin-top:4px;"></div>
+          <div id="pDates" style="font-size:12px;color:#64748b;margin-top:4px;"></div>
+        </div>
+      </div>
+      <div style="margin-top:22px;">
+        <div style="font-size:11px;text-transform:uppercase;color:#1d4ed8;font-weight:700;" data-i18n="p_bill">Bill To</div>
+        <div id="pTo" style="font-size:16px;font-weight:700;margin-top:4px;"></div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="th_desc">Description</th>
+            <th class="num" data-i18n="th_qty">Qty</th>
+            <th class="num" data-i18n="th_rate">Rate</th>
+            <th class="num" data-i18n="th_amt">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td id="pDesc"></td><td id="pQty" class="num"></td><td id="pRate" class="num"></td><td id="pSub" class="num"></td></tr>
+        </tbody>
+      </table>
+      <div style="display:flex;justify-content:flex-end;">
+        <div style="width:250px;font-size:13.5px;">
+          <div style="display:flex;justify-content:space-between;padding:5px 0;"><span data-i18n="p_subtotal">Subtotal</span><strong id="pSub2"></strong></div>
+          <div style="display:flex;justify-content:space-between;padding:5px 0;"><span id="pTaxLbl">Tax</span><strong id="pTax"></strong></div>
+          <div style="display:flex;justify-content:space-between;padding:10px 0;border-top:2px solid #1d4ed8;font-size:17px;color:#1d4ed8;"><strong data-i18n="p_total">Total</strong><strong id="pTot"></strong></div>
+        </div>
+      </div>
+      <div id="pNote" style="margin-top:48px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:12.5px;color:#475569;white-space:pre-line;"></div>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      en: {
+        back: '← All Offline Tools', pill: '100% Offline · Zero Uploads · MIT',
+        top_bundle: '3-in-1 ($16 · Save 50%)', top_pro: 'Unlock Pro ($11) →',
+        h_ed: 'Quick Offline Invoice', l_no: 'Invoice #', l_cur: 'Currency',
+        l_date: 'Issue Date', l_due: 'Due Date', l_from: 'From (Your Name / Business)',
+        l_to: 'Bill To (Client)', l_desc: 'Service Description', l_qty: 'Qty', l_rate: 'Rate', l_tax: 'Tax %',
+        l_note: 'Payment Note', print: '🖨️ Print / Save PDF',
+        pro_h: '🔒 Upgrade to InvoiceForge Pro ($11 one-time):',
+        pro_1: 'Unlimited line items, discounts & 7 currencies',
+        pro_2: 'Invoice / Quote / Receipt modes + custom Logo + 4 print themes + PAID/UNPAID stamps',
+        pro_3: 'Saved Client Book + Local Invoice Ledger + CSV Bookkeeping Export + JSON Backup',
+        buy_pro: 'Get InvoiceForge Pro ($11) →',
+        bundle_msg: 'Or grab all 3 Pro tools ($32 value) for', bundle_cta: '$16 (Save 50%) →',
+        p_sub: 'Generated 100% locally via InvoiceForge Lite', p_title: 'INVOICE', p_bill: 'Bill To',
+        th_desc: 'Description', th_qty: 'Qty', th_rate: 'Rate', th_amt: 'Amount',
+        p_subtotal: 'Subtotal', p_total: 'Total', tax_lbl: r => `Tax (${r}%)`,
+        dates: (a, b) => `Issued: ${a || '—'} · Due: ${b || '—'}`
+      },
+      zh: {
+        back: '← 返回全部离线工具', pill: '100% 离线 · 零上传 · MIT',
+        top_bundle: '3合1 ($16 · 省50%)', top_pro: '解锁 Pro ($11) →',
+        h_ed: '快速离线发票', l_no: '发票编号', l_cur: '币种',
+        l_date: '开具日期', l_due: '到期日期', l_from: '开票方（姓名 / 工作室）',
+        l_to: '收票方（客户名称）', l_desc: '服务 / 项目说明', l_qty: '数量', l_rate: '单价', l_tax: '税率 %',
+        l_note: '收款备注', print: '🖨️ 打印 / 保存 PDF',
+        pro_h: '🔒 升级 InvoiceForge Pro（$11 永久买断）：',
+        pro_1: '无限明细行、折扣计算与 7 种常用币种',
+        pro_2: 'Invoice / 报价单 / 收据切换 + 自定义 Logo + 4 套打印主题 + PAID 盖章',
+        pro_3: '本地客户库 + 发票记账本 + 一键导出 CSV 财务流水 + JSON 备份',
+        buy_pro: '获取 InvoiceForge Pro ($11) →',
+        bundle_msg: '或打包全部 3 款 Pro 工具（原价 $32）仅需', bundle_cta: '$16（立省 50%）→',
+        p_sub: '由 InvoiceForge Lite 纯本地浏览器生成', p_title: 'INVOICE', p_bill: 'Bill To / 客户',
+        th_desc: '项目说明', th_qty: '数量', th_rate: '单价', th_amt: '金额',
+        p_subtotal: '小计', p_total: '合计', tax_lbl: r => `税费 (${r}%)`,
+        dates: (a, b) => `开票: ${a || '—'} · 到期: ${b || '—'}`
+      }
+    };
+
+    let lang = (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+    const today = new Date();
+    const due = new Date(today.getTime() + 14 * 86400000);
+    document.getElementById('issueDate').value = today.toISOString().slice(0, 10);
+    document.getElementById('dueDate').value = due.toISOString().slice(0, 10);
+
+    function draw() {
+      const c = document.getElementById('cur').value;
+      const qty = parseFloat(document.getElementById('qty').value || 0);
+      const rate = parseFloat(document.getElementById('rate').value || 0);
+      const taxR = parseFloat(document.getElementById('tax').value || 0);
+      const sub = qty * rate, tax = sub * (taxR / 100), tot = sub + tax;
+      const f = n => c + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('pFrom').textContent = document.getElementById('from').value;
+      document.getElementById('pInvNo').textContent = document.getElementById('invNo').value;
+      document.getElementById('pDates').textContent = I18N[lang].dates(
+        document.getElementById('issueDate').value,
+        document.getElementById('dueDate').value
+      );
+      document.getElementById('pTo').textContent = document.getElementById('to').value;
+      document.getElementById('pDesc').textContent = document.getElementById('desc').value;
+      document.getElementById('pQty').textContent = qty;
+      document.getElementById('pRate').textContent = f(rate);
+      document.getElementById('pSub').textContent = f(sub);
+      document.getElementById('pSub2').textContent = f(sub);
+      document.getElementById('pTaxLbl').textContent = I18N[lang].tax_lbl(taxR);
+      document.getElementById('pTax').textContent = f(tax);
+      document.getElementById('pTot').textContent = f(tot);
+      document.getElementById('pNote').textContent = document.getElementById('note').value;
+    }
+
+    function applyI18n() {
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (I18N[lang][k] && typeof I18N[lang][k] === 'string') el.textContent = I18N[lang][k];
+      });
+      draw();
+    }
+
+    document.getElementById('langBtn').onclick = () => { lang = lang === 'en' ? 'zh' : 'en'; applyI18n(); };
+    applyI18n();
+  </script>
 </body>
 </html>

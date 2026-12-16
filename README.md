@@ -1,76 +1,79 @@
-# Offline Micro-Tools — Zero-Dependency Browser Utilities (100% Local Privacy)
+# Offline Micro-Tools — Zero-Dependency Single-File Browser Utilities
 
 [![Live Demos](https://img.shields.io/badge/Live%20Demos-Try%20Free%20Online-34d399?style=for-the-badge)](https://stunning-pixie-69caa5.netlify.app)
-[![Resume2Site Pro](https://img.shields.io/badge/Resume2Site%20Pro-$9%20One--Time-38bdf8?style=for-the-badge)](https://qiuaoyang.gumroad.com/l/resume2site-pro)
-[![SheetForge Pro](https://img.shields.io/badge/SheetForge%20Pro-$12%20One--Time-818cf8?style=for-the-badge)](https://qiuaoyang.gumroad.com/l/sheetforge-pro)
-[![InvoiceForge Pro](https://img.shields.io/badge/InvoiceForge%20Pro-$11%20One--Time-10b981?style=for-the-badge)](https://qiuaoyang.gumroad.com/l/invoiceforge-pro)
+[![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8?style=for-the-badge)](./LICENSE)
+[![3-in-1 Pro Bundle](https://img.shields.io/badge/3--in--1%20Pro%20Bundle-$16%20(Save%2050%25)-f59e0b?style=for-the-badge)](https://qiuaoyang.gumroad.com/l/offline-toolkit-bundle)
 
-Three single-file, zero-dependency, **100% client-side HTML utilities** built during a transparent **$0-to-$100 in 7 Days** open experiment. No accounts, no tracking, no backend servers — your private resumes, spreadsheets, and invoices never leave your browser.
+Three **single-file, zero-dependency, 100% client-side HTML utilities** with built-in **English / 中文** UI toggle — built during a transparent **$0-to-$100 in 7 Days** open-ledger experiment.
 
----
-
-## 1. Resume2Site — Turn Any Resume Into a Fast Personal Website + ATS PDF
-
-![Resume2Site Pro Cover](./resume2site-cover.jpg)
-
-- **Try Free Online Demo:** https://stunning-pixie-69caa5.netlify.app/tools/resume2site-demo.html
-- **Free Lite Source:** [`resume2site-lite.html`](./resume2site-lite.html) (double-click locally in any browser)
-- **Pro Offline Studio ($9 one-time):** https://qiuaoyang.gumroad.com/l/resume2site-pro
-
-| Feature | Free Lite (Included Here) | Pro Offline Studio ($9) |
-|---|:---:|:---:|
-| 100% offline browser execution | ✅ | ✅ |
-| Real-time editing & print preview | ✅ | ✅ |
-| 4 Designer Themes (Minimal / Midnight Dev / Editorial Serif / Bento) | 1 theme | ✅ All 4 themes |
-| 1-Click standalone `<20KB` `index.html` export (watermark-free) | — | ✅ |
-| Base64 embedded avatar + custom accent color + JSON backup/restore | — | ✅ |
-| 30-second free hosting guide (Netlify / Cloudflare / GitHub Pages) | — | ✅ |
+- **Zero backend servers** — no uploads, no cookies, no analytics, no accounts.
+- **Zero build step or dependencies** — double-click any `.html` file locally or open it air-gapped with Wi-Fi off.
+- **MIT-licensed Lite editions** included right here in this repo; optional one-time **Pro** editions fund the project (zero subscriptions).
 
 ---
 
-## 2. SheetForge — Multi-CSV Merger, Deduplicator, Pivot Chart & Column Splitter
+## Quick Comparison
+
+| Tool | Free MIT Lite (In This Repo) | Optional Pro Edition (One-Time) | Live Demo |
+|---|---|---|---|
+| **SheetForge** | RFC-4180 CSV/TSV parser, 1-file drop, trim/dedupe/strip currency, dynamic pivot bar chart, copy & UTF-8 BOM CSV export | Merge 1–50 CSV/TSV files, split 1 table into per-group UTF-8 BOM CSVs, JSON/pivot export + zero-dep Python CLI (`$12`) | [Try SheetForge](https://stunning-pixie-69caa5.netlify.app/tools/sheetforge-demo.html) |
+| **Resume2Site** | Live resume editor, 4 accent presets, clean print-to-PDF layout, EN/中文 toggle | 4 designer themes (Minimal / Midnight Dev / Editorial / Bento), 1-click `<20KB` watermark-free `index.html` export, Base64 avatar, JSON backup (`$9`) | [Try Resume2Site](https://stunning-pixie-69caa5.netlify.app/tools/resume2site-demo.html) |
+| **InvoiceForge** | Multi-currency invoice editor, auto tax, issue/due dates, crisp print-to-PDF, EN/中文 toggle | Unlimited line items, discounts, 7 currencies, Invoice/Quote/Receipt modes, custom logo, 4 themes, PAID/UNPAID stamps, client book & CSV ledger (`$11`) | [Try InvoiceForge](https://stunning-pixie-69caa5.netlify.app/tools/invoiceforge-demo.html) |
+
+> **Want all 3 Pro tools?** Grab the **3-in-1 Offline Toolkit Bundle** (`$32` value) for **`$16` one-time (Save 50%)**: https://qiuaoyang.gumroad.com/l/offline-toolkit-bundle
+
+---
+
+## 1. SheetForge — RFC-4180 CSV/TSV Cleaner, Deduplicator & Pivot Tool
 
 ![SheetForge Pro Cover](./sheetforge-cover.jpg)
 
-- **Try Free Online Demo:** https://stunning-pixie-69caa5.netlify.app/tools/sheetforge-demo.html
-- **Free Lite Source:** [`sheetforge-lite.html`](./sheetforge-lite.html) (double-click locally in any browser)
-- **Pro Offline Toolkit ($12 one-time):** https://qiuaoyang.gumroad.com/l/sheetforge-pro
+- **Try Free Online:** https://stunning-pixie-69caa5.netlify.app/tools/sheetforge-demo.html
+- **MIT Source:** [`sheetforge-lite.html`](./sheetforge-lite.html)
+- **Product Hunt (Live Dec 16, 2026):** https://www.producthunt.com/products/sheetforge?launch=sheetforge
+- **Pro Edition (`$12` one-time):** https://qiuaoyang.gumroad.com/l/sheetforge-pro
 
-| Feature | Free Lite (Included Here) | Pro Offline Toolkit ($12) |
-|---|:---:|:---:|
-| 100% local privacy (zero file upload) | ✅ | ✅ |
-| Paste messy CSV → deduplicate, clean `$`, instant bar chart | ✅ | ✅ |
-| Drag & drop 1–50 `.csv`/`.tsv` files with header alignment | — | ✅ |
-| Deduplicate by specific key column (`Order_ID`, `Email`, etc.) | — | ✅ |
-| **Split 1 big table into separate UTF-8 BOM CSVs by column** | — | ✅ |
-| Zero-dependency **Python CLI (`sheetforge_cli.py`)** for 100MB+ folders | — | ✅ |
+Handles quoted commas (`"$1,149.00"`), escaped quotes (`""`), CRLF/LF, and tab-separated TSV files directly inside your browser — then copies or downloads an Excel-safe **UTF-8 BOM** CSV without ever uploading your data.
 
 ---
 
-## 3. InvoiceForge — 100% Offline Freelance Invoice, Quote & CSV Ledger Studio
+## 2. Resume2Site — Resume Builder & Personal Website + ATS PDF
 
-![InvoiceForge Pro Cover](./assets/invoiceforge-cover.jpg)
+![Resume2Site Pro Cover](./resume2site-cover.jpg)
 
-- **Try Free Online Demo:** https://stunning-pixie-69caa5.netlify.app/tools/invoiceforge-demo.html
-- **Free Lite Source:** [`invoiceforge-lite.html`](./invoiceforge-lite.html) (double-click locally in any browser)
-- **Pro Offline Studio ($11 one-time):** https://qiuaoyang.gumroad.com/l/invoiceforge-pro
-
-| Feature | Free Lite (Included Here) | Pro Offline Studio ($11) |
-|---|:---:|:---:|
-| 100% local privacy (zero cloud upload) | ✅ | ✅ |
-| Quick invoice preview & print-to-PDF | ✅ | ✅ |
-| Unlimited line items, discounts, Tax/VAT & 7 currencies | 1 item | ✅ Unlimited |
-| 4 Print-ready A4/Letter themes + Custom Logo + PAID/UNPAID stamps | 1 theme | ✅ All 4 themes |
-| Saved Client Book + Local Invoice Ledger + **CSV Bookkeeping Export** | — | ✅ |
-| JSON backup/restore across machines | — | ✅ |
-
-> **Want all 3 Pro tools?** Grab the **3-in-1 Offline Toolkit Bundle ($16 one-time · Save 50%)**: https://qiuaoyang.gumroad.com/l/offline-toolkit-bundle
+- **Try Free Online:** https://stunning-pixie-69caa5.netlify.app/tools/resume2site-demo.html
+- **MIT Source:** [`resume2site-lite.html`](./resume2site-lite.html)
+- **Pro Edition (`$9` one-time):** https://qiuaoyang.gumroad.com/l/resume2site-pro
 
 ---
 
-## Follow the Live $0-to-$100 Transparent Experiment
-- **Live Open Ledger & Progress Tracker:** https://stunning-pixie-69caa5.netlify.app
+## 3. InvoiceForge — 100% Offline Freelance Invoice & Quote Generator
+
+![InvoiceForge Pro Cover](./invoiceforge-cover.jpg)
+
+- **Try Free Online:** https://stunning-pixie-69caa5.netlify.app/tools/invoiceforge-demo.html
+- **MIT Source:** [`invoiceforge-lite.html`](./invoiceforge-lite.html)
+- **Pro Edition (`$11` one-time):** https://qiuaoyang.gumroad.com/l/invoiceforge-pro
+
+---
+
+## Usage (Zero Install)
+
+```bash
+git clone https://github.com/qiuaoyang2655-png/offline-micro-tools.git
+cd offline-micro-tools
+# Open any tool directly in your browser (works completely offline):
+# sheetforge-lite.html | resume2site-lite.html | invoiceforge-lite.html
+```
+
+Or click any live demo link above — everything runs strictly in client-side JavaScript.
+
+## Follow the Live Experiment
+
+- **Live Open Ledger & Tracker:** https://stunning-pixie-69caa5.netlify.app
+- **Unfiltered Build Logs (Dev.to):** https://dev.to/fastshiplab
 - **Gumroad Storefront:** https://qiuaoyang.gumroad.com
 
 ## License
-The Lite tools in this repository are licensed under the [MIT License](./LICENSE).
+
+The Lite tools in this repository (`sheetforge-lite.html`, `resume2site-lite.html`, `invoiceforge-lite.html`) are licensed under the [MIT License](./LICENSE).

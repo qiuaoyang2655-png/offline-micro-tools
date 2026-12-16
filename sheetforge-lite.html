@@ -1,113 +1,530 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SheetForge 免费在线试玩版 — 100% 离线 CSV 清洗与出图</title>
+  <title>SheetForge Lite — Free 100% Offline CSV Cleaner, Deduplicator & Chart Tool</title>
+  <meta name="description" content="Clean, deduplicate, strip currency symbols, preview, pivot-chart, and export UTF-8 BOM CSV files 100% locally in your browser. Zero uploads, zero signup, MIT open source." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SheetForge Lite — Free 100% Offline CSV Cleaner & Pivot Tool" />
+  <meta property="og:description" content="Paste or drop a messy CSV/TSV file to deduplicate, clean currency symbols, group by any column, and download Excel-ready UTF-8 CSV — 100% locally in your browser." />
+  <meta property="og:image" content="https://stunning-pixie-69caa5.netlify.app/assets/sheetforge-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SheetForge Lite — Free 100% Offline CSV Cleaner & Pivot Tool" />
+  <meta name="twitter:description" content="Zero uploads, zero signup. Clean, dedupe & visualize messy CSVs right in your browser." />
+  <meta name="twitter:image" content="https://stunning-pixie-69caa5.netlify.app/assets/sheetforge-cover.jpg" />
   <style>
-    :root { --bg:#070b14; --panel:#0f1626; --card:#162036; --border:rgba(148,163,184,0.18); --text:#f8fafc; --muted:#94a3b8; --accent:#34d399; --accent2:#38bdf8; }
+    :root {
+      --bg:#070b14; --panel:#0f1626; --card:#162036; --border:rgba(148,163,184,0.18);
+      --text:#f8fafc; --muted:#94a3b8; --accent:#34d399; --accent2:#38bdf8; --amber:#fbbf24;
+    }
     * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; }
-    .bar { height:56px; background:#0b1120; border-bottom:1px solid var(--border); padding:0 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
-    .btn { padding:7px 14px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; border:1px solid var(--border); background:var(--card); color:var(--text); text-decoration:none; }
+    body {
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+      background:
+        radial-gradient(800px 420px at 10% -10%, rgba(52,211,153,0.10), transparent 60%),
+        radial-gradient(800px 420px at 95% 0%, rgba(56,189,248,0.10), transparent 60%),
+        var(--bg);
+      color:var(--text); min-height:100vh; display:flex; flex-direction:column;
+    }
+    .bar {
+      min-height:58px; background:rgba(11,17,32,0.92); backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--border); padding:8px 18px;
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+      position:sticky; top:0; z-index:20;
+    }
+    .bar-left, .bar-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .back { color:var(--muted); text-decoration:none; font-size:13px; font-weight:600; }
+    .back:hover { color:var(--text); }
+    .pill {
+      font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px;
+      background:rgba(52,211,153,0.14); color:var(--accent); border:1px solid rgba(52,211,153,0.3);
+    }
+    .btn {
+      padding:7px 13px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer;
+      border:1px solid var(--border); background:var(--card); color:var(--text); text-decoration:none;
+      display:inline-flex; align-items:center; justify-content:center; gap:6px; transition:all .15s;
+    }
+    .btn:hover { border-color:var(--accent2); transform:translateY(-1px); }
+    .btn-sm { padding:5px 10px; font-size:12px; }
     .btn-pro { background:linear-gradient(135deg,#34d399,#38bdf8); color:#05131f; border-color:transparent; }
-    .wrap { max-width:1040px; width:100%; margin:24px auto; padding:0 18px; display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-    @media (max-width:820px) { .wrap { grid-template-columns:1fr; } }
+    .btn-bundle { background:rgba(251,191,36,0.14); color:var(--amber); border-color:rgba(251,191,36,0.45); }
+    .wrap { max-width:1200px; width:100%; margin:20px auto; padding:0 16px 32px; display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    @media (max-width:900px) { .wrap { grid-template-columns:1fr; } }
     .box { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:12px; }
-    textarea { width:100%; min-height:220px; background:#090e1a; color:var(--text); border:1px solid var(--border); border-radius:10px; padding:12px; font-family:ui-monospace,Consolas,monospace; font-size:12px; line-height:1.6; }
+    .box-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    h2 { font-size:15px; font-weight:800; }
+    .sub { font-size:12px; color:var(--muted); }
+    .drop {
+      border:1.5px dashed rgba(52,211,153,0.45); background:rgba(52,211,153,0.05);
+      border-radius:10px; padding:10px 12px; display:flex; align-items:center; justify-content:space-between;
+      gap:10px; flex-wrap:wrap; font-size:12.5px; color:#cbd5e1; transition:all .15s;
+    }
+    .drop.over { background:rgba(52,211,153,0.15); border-color:var(--accent); }
+    textarea {
+      width:100%; min-height:210px; background:#090e1a; color:var(--text);
+      border:1px solid var(--border); border-radius:10px; padding:12px;
+      font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:12px; line-height:1.6; resize:vertical;
+    }
+    .controls { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    @media (max-width:560px) { .controls { grid-template-columns:1fr; } }
+    label.ctrl { display:flex; flex-direction:column; gap:4px; font-size:11.5px; color:var(--muted); }
+    select {
+      background:#090e1a; color:var(--text); border:1px solid var(--border);
+      border-radius:8px; padding:6px 8px; font-size:12.5px; font-family:inherit;
+    }
+    .checks { display:flex; flex-wrap:wrap; gap:14px; font-size:12.5px; color:#cbd5e1; }
+    .checks label { display:inline-flex; align-items:center; gap:6px; cursor:pointer; }
     .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
-    .kpi { background:#090e1a; border:1px solid var(--border); border-radius:10px; padding:12px; }
+    .kpi { background:#090e1a; border:1px solid var(--border); border-radius:10px; padding:11px 12px; }
     .kpi .k { font-size:11px; color:var(--muted); }
-    .kpi .v { font-size:20px; font-weight:800; color:var(--accent); margin-top:2px; }
-    .bars { display:grid; gap:9px; margin-top:6px; }
-    .bar-row { display:grid; grid-template-columns:110px 1fr 78px; gap:10px; align-items:center; font-size:13px; }
-    .track { height:12px; background:#090e1a; border-radius:999px; overflow:hidden; }
-    .fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); border-radius:999px; }
-    .locked { background:rgba(52,211,153,0.08); border:1px dashed rgba(52,211,153,0.45); border-radius:12px; padding:14px; font-size:13px; line-height:1.65; }
+    .kpi .v { font-size:20px; font-weight:800; color:var(--accent); margin-top:2px; word-break:break-all; }
+    .bars { display:grid; gap:9px; margin-top:4px; max-height:190px; overflow-y:auto; padding-right:4px; }
+    .bar-row { display:grid; grid-template-columns:120px 1fr 96px; gap:10px; align-items:center; font-size:12.5px; }
+    .bar-lbl { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#e2e8f0; }
+    .track { height:12px; background:#090e1a; border-radius:999px; overflow:hidden; border:1px solid rgba(148,163,184,0.12); }
+    .fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); border-radius:999px; transition:width .25s ease; }
+    .bar-val { text-align:right; font-family:ui-monospace,Consolas,monospace; color:#cbd5e1; font-size:12px; }
+    .tbl-wrap { max-height:190px; overflow:auto; border:1px solid var(--border); border-radius:10px; background:#090e1a; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th, td { padding:6px 9px; border-bottom:1px solid rgba(148,163,184,0.12); text-align:left; white-space:nowrap; }
+    th { background:#0d1526; color:var(--muted); position:sticky; top:0; font-weight:700; }
+    .locked {
+      background:rgba(52,211,153,0.07); border:1px dashed rgba(52,211,153,0.45);
+      border-radius:12px; padding:14px; font-size:12.5px; line-height:1.65; color:#cbd5e1;
+    }
+    .locked ul { margin:6px 0 0 18px; }
+    .bundle-tip {
+      margin-top:8px; padding:8px 10px; border-radius:8px; background:rgba(251,191,36,0.08);
+      border:1px solid rgba(251,191,36,0.3); font-size:12px; color:#fde68a;
+      display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;
+    }
+    .bundle-tip a { color:var(--amber); font-weight:700; text-decoration:underline; }
+    .toast { font-size:12px; color:var(--accent); font-weight:600; min-height:16px; }
   </style>
 </head>
 <body>
-  <div class="bar">
-    <div style="display:flex;align-items:center;gap:12px;font-weight:800;">
-      <a href="https://stunning-pixie-69caa5.netlify.app" target="_blank" rel="noopener" style="color:#94a3b8;text-decoration:none;font-weight:600;">↗ Live Tracker</a>
-      <span>⚡ SheetForge 免费在线试玩版</span>
+  <header class="bar">
+    <div class="bar-left">
+      <a class="back" href="https://stunning-pixie-69caa5.netlify.app/" data-i18n="back">← All Offline Tools</a>
+      <strong style="font-size:15px;">⚡ SheetForge Lite</strong>
+      <span class="pill" data-i18n="pill">100% Offline · RFC-4180 · MIT</span>
     </div>
-    <a class="btn btn-pro" href="https://qiuaoyang.gumroad.com/l/sheetforge-pro" target="_blank" rel="noopener">解锁 Pro 完整离线版（$12 买断）↗</a>
-  </div>
+    <div class="bar-right">
+      <a class="btn btn-sm" href="https://github.com/qiuaoyang2655-png/offline-micro-tools" target="_blank" rel="noopener">GitHub (MIT)</a>
+      <button class="btn btn-sm" id="langBtn" type="button">中文 / EN</button>
+      <a class="btn btn-sm btn-bundle" href="https://qiuaoyang.gumroad.com/l/offline-toolkit-bundle" target="_blank" rel="noopener" data-i18n="top_bundle">3-in-1 Bundle ($16 · Save 50%)</a>
+      <a class="btn btn-sm btn-pro" href="https://qiuaoyang.gumroad.com/l/sheetforge-pro" target="_blank" rel="noopener" data-i18n="top_pro">Get Pro ($12) ↗</a>
+    </div>
+  </header>
 
   <main class="wrap">
     <section class="box">
-      <h2 style="font-size:16px;">1. 粘贴杂乱 CSV 数据（纯本地浏览器运行，绝不上传）</h2>
-      <textarea id="inp">Order_ID,Channel,Amount
-1001, Shopify , $149.00
-1002,Gumroad,$29.00
-1001,Shopify,$149.00
-1003,Amazon,$420.50
-1004,Stripe Direct,$320.00
-1002,Gumroad,$29.00
-1005,Shopify,$199.00</textarea>
-      <div style="display:flex;gap:10px;">
-        <button class="btn btn-pro" id="runBtn" type="button" style="flex:1;">⚡ 一键去重 + 清洗金额 + 出图</button>
+      <div class="box-head">
+        <div>
+          <h2 data-i18n="h_in">1. Paste or Drop a CSV / TSV File</h2>
+          <div class="sub" data-i18n="sub_in">Runs strictly inside your browser tab — your data never touches a server.</div>
+        </div>
+        <button class="btn btn-sm" id="sampleBtn" type="button" data-i18n="sample">Reset Sample</button>
       </div>
+
+      <div class="drop" id="dropZone">
+        <span id="fileInfo" data-i18n="drop_hint">Drop 1 .csv / .tsv file here (Pro merges 1–50 files at once)</span>
+        <label class="btn btn-sm" style="margin:0;">
+          <span data-i18n="choose">Choose File</span>
+          <input type="file" id="fileInput" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" hidden />
+        </label>
+      </div>
+
+      <textarea id="inp" spellcheck="false"></textarea>
+
+      <div class="controls">
+        <label class="ctrl"><span data-i18n="lbl_dedupe">Deduplicate By</span><select id="dedupeCol"></select></label>
+        <label class="ctrl"><span data-i18n="lbl_group">Group Chart By</span><select id="groupCol"></select></label>
+        <label class="ctrl"><span data-i18n="lbl_val">Sum Numeric Column</span><select id="valCol"></select></label>
+      </div>
+
+      <div class="checks">
+        <label><input type="checkbox" id="optTrim" checked /> <span data-i18n="opt_trim">Trim whitespace</span></label>
+        <label><input type="checkbox" id="optCleanNum" checked /> <span data-i18n="opt_num">Strip $, €, £, ¥ & commas</span></label>
+        <label><input type="checkbox" id="optSkipEmpty" checked /> <span data-i18n="opt_empty">Drop blank rows</span></label>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-pro" id="runBtn" type="button" style="flex:1;" data-i18n="run">⚡ Clean, Dedupe & Chart</button>
+        <button class="btn" id="copyBtn" type="button" data-i18n="copy">Copy CSV</button>
+        <button class="btn" id="dlBtn" type="button" data-i18n="dl">Download UTF-8 CSV</button>
+      </div>
+      <div class="toast" id="toast"></div>
+
       <div class="locked">
-        <strong style="color:#6ee7b7;">🔒 升级 SheetForge Pro（$12 永久买断）解锁全部专业功能：</strong><br/>
-        • 一次拖入 <strong>1–50 份 CSV/TSV 文件</strong> 自动对齐表头合并<br/>
-        • <strong>按列自动拆分成多个独立 Excel 防乱码 CSV</strong>（按地区/客户/业务员一键拆表）<br/>
-        • 指定主键列去重 + 导出清洗后 CSV / JSON / 汇总透视表<br/>
-        • 附赠零依赖 <strong>Python CLI 脚本</strong>（秒杀 100MB+ 超大表格文件夹）
+        <strong style="color:#6ee7b7;" data-i18n="pro_h">🔒 Need heavy lifting? Upgrade to SheetForge Pro ($12 one-time):</strong>
+        <ul>
+          <li data-i18n="pro_1">Drag & drop <strong>1–50 CSV/TSV files</strong> and merge with automatic header alignment</li>
+          <li data-i18n="pro_2"><strong>Split 1 big table into separate UTF-8 BOM CSVs</strong> per region, client, or sales rep</li>
+          <li data-i18n="pro_3">Export cleaned CSV, JSON, and aggregated pivot summary tables in 1 click</li>
+          <li data-i18n="pro_4">Includes a zero-dependency <strong>Python CLI (<code>sheetforge_cli.py</code>)</strong> for 100MB+ folders</li>
+        </ul>
+        <div class="bundle-tip">
+          <span data-i18n="bundle_msg">💡 Only +$4 more gets all 3 Pro tools (SheetForge + Resume2Site + InvoiceForge, $32 value).</span>
+          <a href="https://qiuaoyang.gumroad.com/l/offline-toolkit-bundle" target="_blank" rel="noopener" data-i18n="bundle_cta">Grab 3-in-1 for $16 →</a>
+        </div>
       </div>
     </section>
 
     <section class="box">
-      <h2 style="font-size:16px;">2. 实时清洗统计与按渠道汇总图表</h2>
-      <div class="kpis">
-        <div class="kpi"><div class="k">有效去重行</div><div class="v" id="kRows">0</div></div>
-        <div class="kpi"><div class="k">剔除重复行</div><div class="v" id="kDups" style="color:#fbbf24;">0</div></div>
-        <div class="kpi"><div class="k">清洗后总金额</div><div class="v" id="kSum" style="color:#38bdf8;">$0</div></div>
+      <div class="box-head">
+        <div>
+          <h2 data-i18n="h_out">2. Cleaned Summary & Live Pivot Chart</h2>
+          <div class="sub" id="parseMeta"></div>
+        </div>
       </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="k" data-i18n="k_rows">Clean Rows</div><div class="v" id="kRows">0</div></div>
+        <div class="kpi"><div class="k" data-i18n="k_dups">Duplicates Removed</div><div class="v" id="kDups" style="color:var(--amber);">0</div></div>
+        <div class="kpi"><div class="k" data-i18n="k_sum">Column Total</div><div class="v" id="kSum" style="color:var(--accent2);">0.00</div></div>
+      </div>
+
       <div class="bars" id="bars"></div>
-      <div style="margin-top:auto;padding-top:12px;">
-        <a class="btn btn-pro" href="https://qiuaoyang.gumroad.com/l/sheetforge-pro" target="_blank" rel="noopener" style="display:block;text-align:center;padding:11px;">🛒 前往 Gumroad 买断 SheetForge Pro（$12 · 即时下载）↗</a>
+
+      <div>
+        <div class="sub" style="margin-bottom:6px;" data-i18n="prev_lbl">Cleaned Table Preview (first 50 rows)</div>
+        <div class="tbl-wrap"><table id="prevTbl"></table></div>
+      </div>
+
+      <div style="margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:6px;">
+        <a class="btn btn-pro" href="https://qiuaoyang.gumroad.com/l/sheetforge-pro" target="_blank" rel="noopener" style="padding:10px;" data-i18n="buy_pro">Get SheetForge Pro ($12) ↗</a>
+        <a class="btn btn-bundle" href="https://qiuaoyang.gumroad.com/l/offline-toolkit-bundle" target="_blank" rel="noopener" style="padding:10px;" data-i18n="buy_bundle">All 3 Pro Tools ($16) ↗</a>
       </div>
     </section>
   </main>
 
   <script>
-    function run() {
-      const lines = document.getElementById("inp").value.trim().split(/\r?\n/).filter(Boolean);
-      if (lines.length < 2) return;
-      const seen = new Set();
-      const rows = [];
-      let dups = 0;
-      for (let i = 1; i < lines.length; i++) {
-        const c = lines[i].split(",").map(s => s.trim());
-        const id = c[0] || "";
-        const ch = c[1] || "Other";
-        const amt = parseFloat((c[2] || "0").replace(/[^0-9.\-]/g, "")) || 0;
-        const key = `${id}|${ch.toLowerCase()}|${amt}`;
-        if (seen.has(key)) { dups++; continue; }
-        seen.add(key);
-        rows.push({ id, ch, amt });
-      }
-      const total = rows.reduce((a, b) => a + b.amt, 0);
-      const grp = new Map();
-      rows.forEach(r => grp.set(r.ch, (grp.get(r.ch) || 0) + r.amt));
-      const arr = [...grp.entries()].sort((a, b) => b[1] - a[1]);
-      const maxV = Math.max(...arr.map(x => x[1]), 1);
+    const SAMPLE_CSV = [
+      'Order_ID,Channel,Customer,Amount',
+      '1001, Shopify , "Acme, Inc.", "$1,149.00"',
+      '1002,Gumroad,Maya Lin,$29.00',
+      '1001,Shopify,"Acme, Inc.","$1,149.00"',
+      '1003,Amazon,Northstar LLC,$420.50',
+      '1004,Stripe Direct,Devon Park,"$1,320.00"',
+      '1002,Gumroad,Maya Lin,$29.00',
+      '1005,Shopify,Kenji Sato,$199.95',
+      '1006,Stripe Direct,"Bright ""Lab"" Co.",$640.00'
+    ].join('\n');
 
-      document.getElementById("kRows").textContent = rows.length;
-      document.getElementById("kDups").textContent = dups;
-      document.getElementById("kSum").textContent = "$" + total.toFixed(1);
-      document.getElementById("bars").innerHTML = arr.map(([k, v]) => `
-        <div class="bar-row">
-          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${k}</span>
-          <div class="track"><div class="fill" style="width:${(v / maxV * 100).toFixed(1)}%"></div></div>
-          <span style="text-align:right;font-family:monospace;">$${v.toFixed(1)}</span>
-        </div>
-      `).join("");
+    const I18N = {
+      en: {
+        back: '← All Offline Tools', pill: '100% Offline · RFC-4180 · MIT',
+        top_bundle: '3-in-1 Bundle ($16 · Save 50%)', top_pro: 'Get Pro ($12) ↗',
+        h_in: '1. Paste or Drop a CSV / TSV File',
+        sub_in: 'Runs strictly inside your browser tab — your data never touches a server.',
+        sample: 'Reset Sample', drop_hint: 'Drop 1 .csv / .tsv file here (Pro merges 1–50 files at once)',
+        choose: 'Choose File', lbl_dedupe: 'Deduplicate By', lbl_group: 'Group Chart By',
+        lbl_val: 'Sum Numeric Column', opt_trim: 'Trim whitespace',
+        opt_num: 'Strip $, €, £, ¥ & commas', opt_empty: 'Drop blank rows',
+        run: '⚡ Clean, Dedupe & Chart', copy: 'Copy CSV', dl: 'Download UTF-8 CSV',
+        pro_h: '🔒 Need heavy lifting? Upgrade to SheetForge Pro ($12 one-time):',
+        pro_1: 'Drag & drop <strong>1–50 CSV/TSV files</strong> and merge with automatic header alignment',
+        pro_2: '<strong>Split 1 big table into separate UTF-8 BOM CSVs</strong> per region, client, or rep',
+        pro_3: 'Export cleaned CSV, JSON, and aggregated pivot summary tables in 1 click',
+        pro_4: 'Includes a zero-dependency <strong>Python CLI (<code>sheetforge_cli.py</code>)</strong> for 100MB+ folders',
+        bundle_msg: '💡 Only +$4 more gets all 3 Pro tools (SheetForge + Resume2Site + InvoiceForge, $32 value).',
+        bundle_cta: 'Grab 3-in-1 for $16 →',
+        h_out: '2. Cleaned Summary & Live Pivot Chart', k_rows: 'Clean Rows',
+        k_dups: 'Duplicates Removed', k_sum: 'Column Total',
+        prev_lbl: 'Cleaned Table Preview (first 50 rows)',
+        buy_pro: 'Get SheetForge Pro ($12) ↗', buy_bundle: 'All 3 Pro Tools ($16) ↗',
+        all_row: 'Entire Row (Exact)', no_dedupe: 'Off (Keep All Rows)',
+        copied: 'Copied cleaned CSV to clipboard!', downloaded: 'Downloaded sheetforge-cleaned.csv (UTF-8 BOM, Excel-safe).',
+        empty_err: 'Paste a CSV with at least 1 header row and 1 data row.',
+        meta: (delim, cols, raw) => `Detected ${delim === '\t' ? 'TSV (tab)' : 'CSV (comma)'} · ${cols} columns · ${raw} input rows`,
+        loaded: (name, kb) => `Loaded: ${name} (${kb} KB) — processed locally`,
+        multi_note: 'Lite loads 1 file at a time (opened the first). Pro merges 1–50 files.'
+      },
+      zh: {
+        back: '← 返回全部离线工具', pill: '100% 离线 · RFC-4180 · MIT',
+        top_bundle: '3合1 合集 ($16 · 省50%)', top_pro: '获取 Pro ($12) ↗',
+        h_in: '1. 粘贴或拖入 CSV / TSV 文件',
+        sub_in: '纯本地浏览器内存运行，数据绝不上传任何服务器。',
+        sample: '恢复示例', drop_hint: '拖入 1 份 .csv / .tsv 文件（Pro 版支持一次合并 1–50 份）',
+        choose: '选择文件', lbl_dedupe: '去重依据列', lbl_group: '图表分组列',
+        lbl_val: '数值求和列', opt_trim: '去除首尾空格',
+        opt_num: '清洗 $, €, £, ¥ 与千分位', opt_empty: '剔除空白行',
+        run: '⚡ 一键去重 + 清洗 + 出图', copy: '复制 CSV', dl: '下载 UTF-8 CSV',
+        pro_h: '🔒 需要批量处理？升级 SheetForge Pro（$12 永久买断）：',
+        pro_1: '一次拖入 <strong>1–50 份 CSV/TSV 文件</strong> 自动对齐表头合并',
+        pro_2: '<strong>按列一键拆分成多份 Excel 防乱码 UTF-8 BOM CSV</strong>（按地区/客户/业务员）',
+        pro_3: '一键导出清洗后 CSV、JSON 及分组汇总透视表',
+        pro_4: '附赠零依赖 <strong>Python CLI (<code>sheetforge_cli.py</code>)</strong>，轻松处理 100MB+ 文件夹',
+        bundle_msg: '💡 只需多加 $4 即可拿走全部 3 款 Pro 工具（原价 $32）。',
+        bundle_cta: '$16 拿下 3合1 →',
+        h_out: '2. 实时清洗统计与分组透视图表', k_rows: '有效去重行',
+        k_dups: '剔除重复行', k_sum: '数值列总计',
+        prev_lbl: '清洗结果预览（前 50 行）',
+        buy_pro: '买断 SheetForge Pro ($12) ↗', buy_bundle: '全部 3 款 Pro ($16) ↗',
+        all_row: '整行完全匹配', no_dedupe: '关闭（保留全部）',
+        copied: '已复制清洗后的 CSV 到剪贴板！', downloaded: '已下载 sheetforge-cleaned.csv（UTF-8 BOM，Excel 打开不乱码）。',
+        empty_err: '请至少粘贴 1 行表头和 1 行数据。',
+        meta: (delim, cols, raw) => `识别为 ${delim === '\t' ? 'TSV（制表符）' : 'CSV（逗号）'} · ${cols} 列 · 原始 ${raw} 行`,
+        loaded: (name, kb) => `已加载：${name}（${kb} KB）— 纯本地处理`,
+        multi_note: '免费版每次仅加载 1 份文件（已打开第 1 份）；Pro 支持一次合并 1–50 份。'
+      }
+    };
+
+    let lang = (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+    let lastCleanCsv = '';
+    let lastHeaders = [];
+
+    function detectDelimiter(text) {
+      const firstLine = (text.split(/\r?\n/).find(l => l.trim().length > 0)) || '';
+      const tabs = (firstLine.match(/\t/g) || []).length;
+      const commas = (firstLine.match(/,/g) || []).length;
+      return tabs > commas ? '\t' : ',';
     }
-    document.getElementById("runBtn").onclick = run;
-    run();
+
+    function parseDelimited(text, delim) {
+      const rows = [];
+      let row = [], field = '', inQuotes = false;
+      const clean = text.replace(/^\uFEFF/, '');
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        if (inQuotes) {
+          if (ch === '"') {
+            if (clean[i + 1] === '"') { field += '"'; i++; }
+            else inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === delim) {
+          row.push(field); field = '';
+        } else if (ch === '\r') {
+          if (clean[i + 1] === '\n') i++;
+          row.push(field); rows.push(row); row = []; field = '';
+        } else if (ch === '\n') {
+          row.push(field); rows.push(row); row = []; field = '';
+        } else {
+          field += ch;
+        }
+      }
+      if (field.length > 0 || row.length > 0) { row.push(field); rows.push(row); }
+      return rows;
+    }
+
+    function csvEscape(val) {
+      const s = String(val == null ? '' : val);
+      return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }
+
+    function parseNum(raw, strip) {
+      const s = String(raw == null ? '' : raw).trim();
+      if (!s) return NaN;
+      const cleaned = strip ? s.replace(/[$€£¥,\s]/g, '').replace(/[^0-9.\-]/g, '') : s;
+      return cleaned === '' || cleaned === '-' || cleaned === '.' ? NaN : Number(cleaned);
+    }
+
+    function setToast(msg) {
+      document.getElementById('toast').textContent = msg;
+    }
+
+    function applyI18n() {
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (I18N[lang][k] && typeof I18N[lang][k] === 'string') el.innerHTML = I18N[lang][k];
+      });
+      populateSelectors(lastHeaders, true);
+      run(false);
+    }
+
+    function populateSelectors(headers, preserve) {
+      const t = I18N[lang];
+      const dSel = document.getElementById('dedupeCol');
+      const gSel = document.getElementById('groupCol');
+      const vSel = document.getElementById('valCol');
+      const prevD = preserve ? dSel.value : '__ALL__';
+      const prevG = preserve ? gSel.value : '';
+      const prevV = preserve ? vSel.value : '';
+
+      dSel.innerHTML = '';
+      [['__ALL__', t.all_row], ['__NONE__', t.no_dedupe], ...headers.map((h, i) => [String(i), h])].forEach(([val, lbl]) => {
+        const o = document.createElement('option'); o.value = val; o.textContent = lbl; dSel.appendChild(o);
+      });
+      gSel.innerHTML = '';
+      vSel.innerHTML = '';
+      headers.forEach((h, i) => {
+        const og = document.createElement('option'); og.value = String(i); og.textContent = h; gSel.appendChild(og);
+        const ov = document.createElement('option'); ov.value = String(i); ov.textContent = h; vSel.appendChild(ov);
+      });
+
+      dSel.value = [...dSel.options].some(o => o.value === prevD) ? prevD : '__ALL__';
+      const guessGroup = headers.findIndex(h => /channel|category|region|status|group|dept|type|country|渠道|分类/i.test(h));
+      const guessVal = headers.findIndex(h => /amount|total|price|revenue|sales|cost|qty|value|金额|数量/i.test(h));
+      gSel.value = [...gSel.options].some(o => o.value === prevG) ? prevG : String(guessGroup >= 0 ? guessGroup : Math.min(1, Math.max(0, headers.length - 1)));
+      vSel.value = [...vSel.options].some(o => o.value === prevV) ? prevV : String(guessVal >= 0 ? guessVal : Math.max(0, headers.length - 1));
+    }
+
+    function run(clearToast = true) {
+      if (clearToast) setToast('');
+      const t = I18N[lang];
+      const text = document.getElementById('inp').value;
+      const delim = detectDelimiter(text);
+      const parsed = parseDelimited(text, delim);
+      if (parsed.length < 2) {
+        document.getElementById('parseMeta').textContent = t.empty_err;
+        document.getElementById('kRows').textContent = '0';
+        document.getElementById('kDups').textContent = '0';
+        document.getElementById('kSum').textContent = '0.00';
+        document.getElementById('bars').innerHTML = '';
+        document.getElementById('prevTbl').innerHTML = '';
+        lastCleanCsv = '';
+        return;
+      }
+
+      const trim = document.getElementById('optTrim').checked;
+      const cleanNum = document.getElementById('optCleanNum').checked;
+      const skipEmpty = document.getElementById('optSkipEmpty').checked;
+
+      const headers = parsed[0].map((h, i) => (trim ? h.trim() : h) || `Col_${i + 1}`);
+      if (headers.join('\x00') !== lastHeaders.join('\x00')) {
+        lastHeaders = headers;
+        populateSelectors(headers, false);
+      }
+
+      const dMode = document.getElementById('dedupeCol').value;
+      const gIdx = Math.max(0, Number(document.getElementById('groupCol').value || 0));
+      const vIdx = Math.max(0, Number(document.getElementById('valCol').value || 0));
+
+      const rawRows = parsed.slice(1);
+      const seen = new Set();
+      const kept = [];
+      let dups = 0;
+
+      for (const r of rawRows) {
+        const norm = headers.map((_, i) => {
+          const v = r[i] == null ? '' : r[i];
+          return trim ? v.trim() : v;
+        });
+        if (skipEmpty && norm.every(c => c === '')) continue;
+        if (cleanNum && vIdx < norm.length) {
+          const n = parseNum(norm[vIdx], true);
+          if (!Number.isNaN(n)) norm[vIdx] = n.toFixed(2);
+        }
+        if (dMode !== '__NONE__') {
+          const key = dMode === '__ALL__'
+            ? norm.map(c => c.toLowerCase()).join('\x1f')
+            : (norm[Number(dMode)] || '').toLowerCase();
+          if (seen.has(key)) { dups++; continue; }
+          seen.add(key);
+        }
+        kept.push(norm);
+      }
+
+      let total = 0;
+      const grp = new Map();
+      for (const r of kept) {
+        const label = r[gIdx] || '(blank)';
+        const n = parseNum(r[vIdx], true);
+        const val = Number.isNaN(n) ? 0 : n;
+        total += val;
+        grp.set(label, (grp.get(label) || 0) + val);
+      }
+      const sorted = [...grp.entries()].sort((a, b) => b[1] - a[1]);
+      const maxV = Math.max(...sorted.map(x => Math.abs(x[1])), 1);
+
+      document.getElementById('parseMeta').textContent = t.meta(delim, headers.length, rawRows.length);
+      document.getElementById('kRows').textContent = kept.length.toLocaleString('en-US');
+      document.getElementById('kDups').textContent = dups.toLocaleString('en-US');
+      document.getElementById('kSum').textContent = total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      const bars = document.getElementById('bars');
+      bars.innerHTML = '';
+      for (const [label, val] of sorted.slice(0, 20)) {
+        const rowEl = document.createElement('div'); rowEl.className = 'bar-row';
+        const lEl = document.createElement('span'); lEl.className = 'bar-lbl'; lEl.textContent = label; lEl.title = label;
+        const trEl = document.createElement('div'); trEl.className = 'track';
+        const fEl = document.createElement('div'); fEl.className = 'fill'; fEl.style.width = `${Math.max(2, (Math.abs(val) / maxV) * 100).toFixed(1)}%`;
+        trEl.appendChild(fEl);
+        const vEl = document.createElement('span'); vEl.className = 'bar-val';
+        vEl.textContent = val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        rowEl.append(lEl, trEl, vEl);
+        bars.appendChild(rowEl);
+      }
+
+      const tbl = document.getElementById('prevTbl');
+      tbl.innerHTML = '';
+      const thead = document.createElement('thead');
+      const htr = document.createElement('tr');
+      headers.forEach(h => { const th = document.createElement('th'); th.textContent = h; htr.appendChild(th); });
+      thead.appendChild(htr);
+      const tbody = document.createElement('tbody');
+      kept.slice(0, 50).forEach(r => {
+        const tr = document.createElement('tr');
+        r.forEach(c => { const td = document.createElement('td'); td.textContent = c; tr.appendChild(td); });
+        tbody.appendChild(tr);
+      });
+      tbl.append(thead, tbody);
+
+      lastCleanCsv = [headers, ...kept].map(r => r.map(csvEscape).join(',')).join('\r\n');
+    }
+
+    function loadFiles(fileList) {
+      if (!fileList || !fileList.length) return;
+      if (fileList.length > 1) setToast(I18N[lang].multi_note);
+      const file = fileList[0];
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('inp').value = String(reader.result || '');
+        document.getElementById('fileInfo').textContent = I18N[lang].loaded(file.name, (file.size / 1024).toFixed(1));
+        lastHeaders = [];
+        run(false);
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    document.getElementById('inp').value = SAMPLE_CSV;
+    document.getElementById('runBtn').onclick = () => run(true);
+    document.getElementById('inp').addEventListener('input', () => run(true));
+    ['dedupeCol', 'groupCol', 'valCol', 'optTrim', 'optCleanNum', 'optSkipEmpty'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => run(true));
+    });
+    document.getElementById('sampleBtn').onclick = () => {
+      document.getElementById('inp').value = SAMPLE_CSV;
+      document.getElementById('fileInfo').textContent = I18N[lang].drop_hint;
+      lastHeaders = [];
+      run(true);
+    };
+    document.getElementById('copyBtn').onclick = async () => {
+      if (!lastCleanCsv) return;
+      try {
+        await navigator.clipboard.writeText(lastCleanCsv);
+        setToast(I18N[lang].copied);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = lastCleanCsv; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        setToast(I18N[lang].copied);
+      }
+    };
+    document.getElementById('dlBtn').onclick = () => {
+      if (!lastCleanCsv) return;
+      const blob = new Blob(['\uFEFF' + lastCleanCsv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'sheetforge-cleaned.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      setToast(I18N[lang].downloaded);
+    };
+    document.getElementById('fileInput').addEventListener('change', e => loadFiles(e.target.files));
+    const dz = document.getElementById('dropZone');
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('over'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('over'));
+    dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('over'); loadFiles(e.dataTransfer.files); });
+    document.getElementById('langBtn').onclick = () => { lang = lang === 'en' ? 'zh' : 'en'; applyI18n(); };
+
+    applyI18n();
   </script>
 </body>
 </html>
