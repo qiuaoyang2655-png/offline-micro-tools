@@ -2,6 +2,7 @@
 
 [![Live Demos](https://img.shields.io/badge/Live%20Demos-Try%20Free%20Online-34d399?style=for-the-badge)](https://stunning-pixie-69caa5.netlify.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-38bdf8?style=for-the-badge)](./LICENSE)
+[![Listed on awesome-local-first](https://img.shields.io/badge/Listed%20on-awesome--local--first-6366f1?style=for-the-badge)](https://github.com/alantriesagain/awesome-local-first)
 [![3-in-1 Pro Bundle](https://img.shields.io/badge/3--in--1%20Pro%20Bundle-$16%20(Save%2050%25)-f59e0b?style=for-the-badge)](https://qiuaoyang.gumroad.com/l/offline-toolkit-bundle)
 
 Three **single-file, zero-dependency, 100% client-side HTML utilities** with built-in **English / 中文** UI toggle — built during a transparent **$0-to-$100 in 7 Days** open-ledger experiment.
@@ -68,10 +69,18 @@ cd offline-micro-tools
 
 Or click any live demo link above — everything runs strictly in client-side JavaScript.
 
+## Quick Single-Task Offline Pages (Zero Uploads)
+
+- [Remove Duplicate Rows from CSV Offline](https://stunning-pixie-69caa5.netlify.app/tools/remove-duplicate-csv-rows-offline.html) — dedupe by exact row or key column (`Email`, `Order_ID`)
+- [Merge CSV Files Offline (Browser + Python)](https://stunning-pixie-69caa5.netlify.app/tools/merge-csv-files-offline.html) — two-pass header alignment, `skipinitialspace=True`, UTF-8 BOM
+- [Split a CSV File by Column Offline](https://stunning-pixie-69caa5.netlify.app/tools/split-csv-by-column-offline.html) — split into separate Excel-safe CSVs per region/client/rep
+- [Convert Resume to Single-File HTML Website + PDF Offline](https://stunning-pixie-69caa5.netlify.app/tools/resume-to-html-website-offline.html) — 30-second free hosting guide
+- [Free Offline Invoice PDF Generator](https://stunning-pixie-69caa5.netlify.app/tools/free-offline-invoice-pdf.html) — no signup, no uploads, multi-currency
+
 ## Follow the Live Experiment
 
 - **Live Open Ledger & Tracker:** https://stunning-pixie-69caa5.netlify.app
-- **Unfiltered Build Logs (Dev.to):** https://dev.to/fastshiplab
+- **Unfiltered Build Logs:** [Dev.to](https://dev.to/fastshiplab) · [Hashnode](https://fastshiplab.hashnode.dev)
 - **Gumroad Storefront:** https://qiuaoyang.gumroad.com
 
 ## License
